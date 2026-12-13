@@ -6,92 +6,654 @@
 
     var f = (Finding?)ViewBag.Finding;
 
-    var r = Store.Read(d =>
-        d.Reviews.FirstOrDefault(x => x.Id == f!.ReviewId));
+    var r = f == null
+        ? null
+        : Store.Read(d =>
+            d.Reviews.FirstOrDefault(x => x.Id == f.ReviewId));
 
     var notices = Store.Read(d =>
         d.Notices.ToList());
 
     var comments = Store.Read(d =>
         d.NoticeComments
-            .Where(c => c.EmployeeId == f!.EmployeeId)
+            .Where(c => f != null &&
+                        c.EmployeeId == f.EmployeeId)
             .ToList());
 
     var feedback = Store.Read(d =>
         d.CustomerComments
             .Where(c => c.ShareId == Model.Id)
             .ToList());
+
+    var sharedNotices = notices
+        .Where(n => r != null &&
+                    r.NoticeIds.Contains(n.Id))
+        .ToList();
 }
 
-@if (f != null)
-{
-    <h2>@f.Title</h2>
+<div class="med-shared-details-page">
 
-    <p>@f.Summary</p>
-}
+    <!-- Back Navigation -->
 
-@if (r != null)
-{
-    @foreach (var id in r.NoticeIds)
+    <a asp-controller="Customer"
+       asp-action="Index"
+       class="med-details-back">
+
+        ← Back to Shared Findings
+
+    </a>
+
+
+    <!-- Page Heading -->
+
+    <div class="med-search-heading">
+
+        <span class="med-search-label">
+            CUSTOMER PORTAL
+        </span>
+
+        <h1>Shared Finding Details</h1>
+
+        <p>
+            Review medical device notices, employee observations
+            and provide your feedback.
+        </p>
+
+    </div>
+
+
+    @if (f == null)
     {
-        var n = notices.FirstOrDefault(x => x.Id == id);
+        <div class="med-search-empty">
 
-        if (n != null)
-        {
-            <div class="card mb-2">
-                <div class="card-body">
-                    <h5>@n.Title</h5>
+            <div class="med-empty-icon">
+
+                <svg width="36" height="36"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.6">
+
+                    <circle cx="12" cy="12" r="9" />
+
+                    <path d="M12 7v6M12 17h.01" />
+
+                </svg>
+
+            </div>
+
+            <h3>Finding unavailable</h3>
+
+            <p>
+                This finding is no longer available for review.
+            </p>
+
+            <a asp-controller="Customer"
+               asp-action="Index"
+               class="med-search-submit">
+
+                Back to Shared Findings
+
+            </a>
+
+        </div>
+    }
+    else
+    {
+        <!-- Finding Overview -->
+
+        <section class="med-details-panel med-shared-overview">
+
+            <div class="med-shared-overview-header">
+
+                <div class="med-customer-finding-icon">
+
+                    <svg width="30" height="30"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7">
+
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+
+                        <path d="M14 2v6h6M8 13h8M8 17h6" />
+
+                    </svg>
+
+                </div>
+
+                <div class="med-shared-overview-title">
+
+                    <span class="med-customer-shared-badge">
+                        Shared Finding
+                    </span>
+
+                    <h2>@f.Title</h2>
 
                     <p>
-                        @n.Device |
-                        @n.Type |
-                        @n.Date.ToString("yyyy-MM-dd")
+                        Shared on:
+                        @Model.SharedAt.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")
                     </p>
 
-                    <p>@n.Description</p>
-
-                    @foreach (var c in comments.Where(c => c.NoticeId == id))
-                    {
-                        <p>
-                            Employee comment: @c.Text
-                        </p>
-                    }
                 </div>
+
+            </div>
+
+
+            <!-- Finding Summary -->
+
+            <div class="med-shared-summary">
+
+                <h3>Finding Summary</h3>
+
+                @if (string.IsNullOrWhiteSpace(f.Summary))
+                {
+                    <p>No summary has been provided.</p>
+                }
+                else
+                {
+                    <p>@f.Summary</p>
+                }
+
+            </div>
+
+
+            <!-- Finding Statistics -->
+
+            <div class="med-shared-stats">
+
+                <div class="med-shared-stat">
+
+                    <span>Associated Notices</span>
+
+                    <strong>@sharedNotices.Count</strong>
+
+                </div>
+
+                <div class="med-shared-stat">
+
+                    <span>Employee Comments</span>
+
+                    <strong>
+                        @comments.Count(c =>
+                            sharedNotices.Any(n =>
+                                n.Id == c.NoticeId))
+                    </strong>
+
+                </div>
+
+                <div class="med-shared-stat">
+
+                    <span>Customer Feedback</span>
+
+                    <strong>@feedback.Count</strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Associated Notices -->
+
+        <div class="med-customer-list-heading">
+
+            <div>
+
+                <h2>Associated Notices</h2>
+
+                <p>
+                    Medical device notices included in this finding.
+                </p>
+
+            </div>
+
+            <span class="med-customer-count">
+
+                @sharedNotices.Count
+                @(sharedNotices.Count == 1 ? "notice" : "notices")
+
+            </span>
+
+        </div>
+
+
+        @if (!sharedNotices.Any())
+        {
+            <div class="med-search-empty">
+
+                <div class="med-empty-icon">
+
+                    <svg width="36" height="36"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.6">
+
+                        <rect x="5" y="3"
+                              width="14" height="18"
+                              rx="2" />
+
+                        <path d="M9 8h6M9 12h6" />
+
+                    </svg>
+
+                </div>
+
+                <h3>No associated notices</h3>
+
+                <p>
+                    There are no available notices in this finding.
+                </p>
+
             </div>
         }
+        else
+        {
+            @foreach (var n in sharedNotices)
+            {
+                var badgeClass = n.Type == "Recall"
+                    ? "med-badge-recall"
+                    : n.Type == "Safety"
+                        ? "med-badge-safety"
+                        : "";
+
+                var noticeComments = comments
+                    .Where(c => c.NoticeId == n.Id)
+                    .ToList();
+
+                <article class="med-shared-notice">
+
+                    <div class="med-shared-notice-header">
+
+                        <div class="med-notice-icon">
+
+                            <svg width="26" height="26"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.7">
+
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+
+                                <path d="M14 2v6h6M8 13h8M8 17h6" />
+
+                            </svg>
+
+                        </div>
+
+                        <div class="med-shared-notice-title">
+
+                            <span class="med-notice-badge @badgeClass">
+                                @n.Type
+                            </span>
+
+                            <h3>@n.Title</h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Notice Information -->
+
+                    <div class="med-shared-notice-meta">
+
+                        <div class="med-details-item">
+
+                            <span>Medical Device</span>
+
+                            <strong>@n.Device</strong>
+
+                        </div>
+
+                        <div class="med-details-item">
+
+                            <span>Notice Type</span>
+
+                            <strong>@n.Type</strong>
+
+                        </div>
+
+                        <div class="med-details-item">
+
+                            <span>Notice Date</span>
+
+                            <strong>
+                                @n.Date.ToString("yyyy-MM-dd")
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Notice Description -->
+
+                    <div class="med-shared-description">
+
+                        <h4>Notice Description</h4>
+
+                        <p>@n.Description</p>
+
+                    </div>
+
+
+                    <!-- Employee Comments -->
+
+                    <div class="med-shared-employee-section">
+
+                        <div class="med-shared-section-heading">
+
+                            <svg width="21" height="21"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8">
+
+                                <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2-4a8.5 8.5 0 1 1 15-4.5Z" />
+
+                            </svg>
+
+                            <h4>Employee Comments</h4>
+
+                            <span>
+                                @noticeComments.Count
+                            </span>
+
+                        </div>
+
+                        @if (!noticeComments.Any())
+                        {
+                            <p class="med-shared-no-comments">
+                                No employee comments have been added.
+                            </p>
+                        }
+                        else
+                        {
+                            @foreach (var c in noticeComments)
+                            {
+                                <div class="med-shared-employee-comment">
+
+                                    <div class="med-shared-comment-header">
+
+                                        <div class="med-comment-avatar">
+
+                                            <svg width="20" height="20"
+                                                 viewBox="0 0 24 24"
+                                                 fill="none"
+                                                 stroke="currentColor"
+                                                 stroke-width="1.8">
+
+                                                <circle cx="12" cy="8" r="3" />
+
+                                                <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
+
+                                            </svg>
+
+                                        </div>
+
+                                        <strong>Employee Observation</strong>
+
+                                    </div>
+
+                                    <div class="med-shared-comment-text">@c.Text</div>
+
+                                </div>
+                            }
+                        }
+
+                    </div>
+
+                </article>
+            }
+        }
+
+
+        <!-- Customer Feedback Heading -->
+
+        <div class="med-customer-list-heading med-shared-feedback-heading">
+
+            <div>
+
+                <h2>Customer Feedback</h2>
+
+                <p>
+                    Share your observations and feedback
+                    about this finding.
+                </p>
+
+            </div>
+
+            <span class="med-customer-count">
+
+                @feedback.Count
+                @(feedback.Count == 1 ? "comment" : "comments")
+
+            </span>
+
+        </div>
+
+
+        <!-- Add Customer Feedback -->
+
+        <section class="med-details-panel">
+
+            <div class="med-review-heading">
+
+                <div class="med-review-icon">
+
+                    <svg width="24" height="24"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8">
+
+                        <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2-4a8.5 8.5 0 1 1 15-4.5Z" />
+
+                        <path d="M9 11h6M12 8v6" />
+
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <h3>Add Your Feedback</h3>
+
+                    <p>
+                        Provide feedback for the review team.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form asp-controller="Feedback"
+                  asp-action="Add"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       name="shareId"
+                       value="@Model.Id" />
+
+                <div class="med-comment-field">
+
+                    <label for="customerFeedback">
+
+                        Your Comment
+
+                        <span class="med-comment-required">*</span>
+
+                    </label>
+
+                    <textarea id="customerFeedback"
+                              name="text"
+                              required
+                              maxlength="1000"
+                              rows="5"
+                              class="form-control"
+                              placeholder="Enter your feedback, questions or observations about this finding..."></textarea>
+
+                    <div class="med-comment-field-footer">
+
+                        <small>
+                            Maximum 1000 characters.
+                        </small>
+
+                        <small id="feedbackCounter"
+                               aria-live="polite">
+
+                            0 / 1000
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <div class="med-comment-form-actions">
+
+                    <button type="submit"
+                            class="med-search-submit">
+
+                        <svg width="18" height="18"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8">
+
+                            <path d="m22 2-7 20-4-9-9-4Z" />
+
+                            <path d="M22 2 11 13" />
+
+                        </svg>
+
+                        Submit Comment
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- Existing Customer Feedback -->
+
+        <div class="med-comments-list-heading">
+
+            <div>
+
+                <h2>Previous Feedback</h2>
+
+                <p>
+                    Feedback previously submitted for this finding.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        @if (!feedback.Any())
+        {
+            <div class="med-search-empty">
+
+                <div class="med-empty-icon">
+
+                    <svg width="36" height="36"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.6">
+
+                        <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2-4a8.5 8.5 0 1 1 15-4.5Z" />
+
+                    </svg>
+
+                </div>
+
+                <h3>No customer feedback yet</h3>
+
+                <p>
+                    Use the form above to submit your first comment.
+                </p>
+
+            </div>
+        }
+        else
+        {
+            @foreach (var c in feedback)
+            {
+                <article class="med-comment-card">
+
+                    <div class="med-comment-card-header">
+
+                        <div class="med-comment-avatar">
+
+                            <svg width="22" height="22"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8">
+
+                                <circle cx="12" cy="8" r="3" />
+
+                                <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
+
+                            </svg>
+
+                        </div>
+
+                        <div class="med-comment-card-info">
+
+                            <strong>Customer Comment</strong>
+
+                            <small>
+                                @c.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="med-comment-text">@c.Text</div>
+
+                </article>
+            }
+        }
     }
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+        const feedbackInput =
+            document.getElementById("customerFeedback");
+
+        const feedbackCounter =
+            document.getElementById("feedbackCounter");
+
+        if (feedbackInput && feedbackCounter) {
+
+            feedbackInput.addEventListener("input", function () {
+
+                feedbackCounter.textContent =
+                    this.value.length + " / 1000";
+
+            });
+
+        }
+
+    </script>
+
 }
-
-<h4>Customer Feedback</h4>
-
-@foreach (var c in feedback)
-{
-    <p>
-        @c.Text
-
-        <small>
-            @c.CreatedAt.ToLocalTime()
-        </small>
-    </p>
-}
-
-<form asp-controller="Feedback"
-      asp-action="Add"
-      method="post">
-
-    @Html.AntiForgeryToken()
-
-    <input type="hidden"
-           name="shareId"
-           value="@Model.Id" />
-
-    <textarea name="text"
-              required
-              maxlength="1000"
-              class="form-control mb-2"></textarea>
-
-    <button class="btn btn-primary">
-        Submit Comment
-    </button>
-</form>
-
