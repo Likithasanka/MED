@@ -2,27 +2,267 @@
 
 @{
     ViewData["Title"] = "Customer Dashboard";
+
     var findings = (List<Finding>)ViewBag.Findings;
+
+    var sharedFindings = Model
+        .Where(s => findings.Any(f => f.Id == s.FindingId))
+        .OrderByDescending(s => s.SharedAt)
+        .ToList();
 }
 
-<h2>Shared Findings</h2>
+<div class="med-customer-page">
 
-@foreach (var s in Model)
-{
-    var f = findings.FirstOrDefault(x => x.Id == s.FindingId);
+    <!-- Page Heading -->
 
-    if (f != null)
+    <div class="med-search-heading">
+
+        <span class="med-search-label">
+            CUSTOMER PORTAL
+        </span>
+
+        <h1>Shared Findings</h1>
+
+        <p>
+            Access and review medical device safety findings
+            shared with you by the review team.
+        </p>
+
+    </div>
+
+
+    <!-- Customer Dashboard Summary -->
+
+    <section class="med-customer-summary">
+
+        <div class="med-customer-summary-icon">
+
+            <svg width="32" height="32"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7">
+
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+
+                <path d="M14 2v6h6M8 13h8M8 17h8" />
+
+            </svg>
+
+        </div>
+
+        <div class="med-customer-summary-info">
+
+            <span>Total Shared Findings</span>
+
+            <strong>@sharedFindings.Count</strong>
+
+            <p>
+                Findings available for your review.
+            </p>
+
+        </div>
+
+        <div class="med-customer-access">
+
+            <svg width="19" height="19"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8">
+
+                <rect x="5" y="10"
+                      width="14" height="11"
+                      rx="2" />
+
+                <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+
+            </svg>
+
+            Customer Portal
+
+        </div>
+
+    </section>
+
+
+    <!-- Shared Findings Heading -->
+
+    <div class="med-customer-list-heading">
+
+        <div>
+
+            <h2>Available Findings</h2>
+
+            <p>
+                Select a finding to review its details.
+            </p>
+
+        </div>
+
+        <span class="med-customer-count">
+
+            @sharedFindings.Count
+            @(sharedFindings.Count == 1 ? "finding" : "findings")
+
+        </span>
+
+    </div>
+
+
+    <!-- Empty State -->
+    @if (!sharedFindings.Any())
     {
-        <div class="card mb-2">
-            <div class="card-body">
-                <a asp-action="Details" asp-route-id="@s.Id">
-                    @f.Title
-                </a>
+        <div class="med-search-empty">
 
-                <small>
-                    @s.SharedAt.ToLocalTime()
-                </small>
+            <div class="med-empty-icon">
+
+                <svg width="36" height="36"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.6">
+
+                    <path d="M3 7V5a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+
+                </svg>
+
             </div>
+
+            <h3>No shared findings yet</h3>
+
+            <p>
+                Findings shared with you by the review team
+                will appear here.
+            </p>
+
         </div>
     }
-}
+    else
+    {
+        @foreach (var s in sharedFindings)
+        {
+            var f = findings.FirstOrDefault(
+                x => x.Id == s.FindingId
+            );
+
+            if (f != null)
+            {
+                <article class="med-customer-finding">
+
+                    <div class="med-customer-finding-icon">
+
+                        <svg width="27" height="27"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.7">
+
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+
+                            <path d="M14 2v6h6M8 13h8M8 17h6" />
+
+                        </svg>
+
+                    </div>
+
+                    <div class="med-customer-finding-content">
+
+                        <span class="med-customer-shared-badge">
+                            Shared Finding
+                        </span>
+
+                        <h3>@f.Title</h3>
+
+                        <div class="med-customer-finding-meta">
+
+                            <svg width="16" height="16"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.7">
+
+                                <rect x="3" y="5"
+                                      width="18" height="16"
+                                      rx="2" />
+
+                                <path d="M16 3v4M8 3v4M3 10h18" />
+
+                            </svg>
+
+                            <span>
+
+                                <strong>Shared on:</strong>
+
+                                @s.SharedAt.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="med-customer-finding-actions">
+
+                        <a asp-controller="Customer"
+                           asp-action="Details"
+                           asp-route-id="@s.Id"
+                           class="med-customer-view-btn">
+
+                            View Details
+
+                            <svg width="18" height="18"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8">
+
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+
+                            </svg>
+
+                        </a>
+
+                    </div>
+
+                </article>
+            }
+        }
+    }
+
+
+    <!-- Customer Information -->
+
+    <div class="med-customer-information">
+
+        <div class="med-customer-information-icon">
+
+            <svg width="23" height="23"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8">
+
+                <circle cx="12" cy="12" r="9" />
+
+                <path d="M12 11v6M12 7h.01" />
+
+            </svg>
+
+        </div>
+
+        <div>
+
+            <h4>About Shared Findings</h4>
+
+            <p>
+                This dashboard displays findings shared with
+                your account. Open a finding to review the
+                information provided by the review team.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
