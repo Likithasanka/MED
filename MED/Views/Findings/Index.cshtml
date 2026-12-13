@@ -2,16 +2,298 @@
 
 @{
     ViewData["Title"] = "My Findings";
+
+    var findings = Model
+        .OrderByDescending(f => f.UpdatedAt)
+        .ToList();
+
+    var totalFindings = findings.Count;
 }
 
-<h2>My Findings</h2>
+<div class="med-findings-page">
 
-@foreach (var f in Model)
-{
-    <div class="card mb-2">
-        <div class="card-body">
-            <a asp-action="Details" asp-route-id="@f.Id">@f.Title</a>
-            <small>@f.UpdatedAt.ToLocalTime()</small>
-        </div>
+    <!-- Page Heading -->
+    <div class="med-findings-heading">
+
+        <span class="med-search-label">
+            FINDING MANAGEMENT
+        </span>
+
+        <h1>My Findings</h1>
+
+        <p>
+            Access, review and manage your saved medical
+            device safety and recall findings.
+        </p>
+
     </div>
-}
+
+    <!-- Findings Overview -->
+    <div class="med-findings-overview">
+
+        <div class="med-findings-overview-content">
+
+            <div class="med-findings-icon">
+
+                <svg width="28" height="28"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+
+                    <path d="M8 13h8M8 17h5" />
+
+                </svg>
+
+            </div>
+
+            <div>
+
+                <span class="med-findings-stat-label">
+                    Total Saved Findings
+                </span>
+
+                <div class="med-findings-stat-value">
+                    @totalFindings
+                </div>
+
+                <p class="med-findings-stat-description">
+                    Findings available for review and management.
+                </p>
+
+            </div>
+
+        </div>
+
+        <a asp-controller="NoticeManagement"
+           asp-action="Selected"
+           class="med-findings-primary">
+
+            <svg width="17" height="17"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round">
+
+                <path d="M12 5v14M5 12h14" />
+
+            </svg>
+
+            Create New Finding
+
+        </a>
+
+    </div>
+
+    <!-- Section Heading -->
+    <div class="med-findings-section-heading">
+
+        <div>
+
+            <h2>Saved Findings</h2>
+
+            <p>
+                Select a finding to review its details
+                and available management options.
+            </p>
+
+        </div>
+
+        <span class="med-findings-count">
+
+            @totalFindings
+            @(totalFindings == 1 ? "finding" : "findings")
+
+        </span>
+
+    </div>
+
+    <!-- Empty State -->
+    @if (totalFindings == 0)
+    {
+        <div class="med-findings-empty">
+
+            <div class="med-findings-empty-icon">
+
+                <svg width="30" height="30"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+
+                </svg>
+
+            </div>
+
+            <h3>No saved findings yet</h3>
+
+            <p>
+                Select relevant medical device notices
+                and save your risk review as a finding.
+            </p>
+
+            <a asp-controller="Notices"
+               asp-action="Index"
+               class="med-findings-primary">
+
+                Search Notices
+
+            </a>
+
+        </div>
+    }
+    else
+    {
+        <!-- Findings List -->
+        <div class="med-findings-list">
+
+            @foreach (var f in findings)
+            {
+                <article class="med-findings-card">
+
+                    <div class="med-findings-card-icon">
+
+                        <svg width="24" height="24"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.7"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+
+                            <path d="M14 2v6h6M8 13h8M8 17h5" />
+
+                        </svg>
+
+                    </div>
+
+                    <div class="med-findings-card-content">
+
+                        <span class="med-findings-card-badge">
+                            Saved Finding
+                        </span>
+
+                        <h3>@f.Title</h3>
+
+                        @if (!string.IsNullOrWhiteSpace(f.Summary))
+                        {
+                            <p class="med-findings-summary">
+                                @f.Summary
+                            </p>
+                        }
+                        else
+                        {
+                            <p class="med-findings-summary">
+                                No summary provided.
+                            </p>
+                        }
+
+                        <div class="med-findings-date">
+
+                            <svg width="15" height="15"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.7"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round">
+
+                                <rect x="3" y="5"
+                                      width="18" height="16"
+                                      rx="2" />
+
+                                <path d="M16 3v4M8 3v4M3 10h18" />
+
+                            </svg>
+
+                            <span>
+
+                                <strong>Last updated:</strong>
+
+                                @f.UpdatedAt.ToLocalTime()
+                                .ToString("dd MMM yyyy, hh:mm tt")
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="med-findings-card-actions">
+
+                        <a asp-controller="Findings"
+                           asp-action="Details"
+                           asp-route-id="@f.Id"
+                           class="med-findings-outline">
+
+                            View Details
+
+                            <svg width="17" height="17"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round">
+
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+
+                            </svg>
+
+                        </a>
+
+                    </div>
+
+                </article>
+            }
+
+        </div>
+    }
+
+    <!-- Information Panel -->
+    <div class="med-findings-information">
+
+        <div class="med-findings-information-icon">
+
+            <svg width="21" height="21"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round">
+
+                <circle cx="12" cy="12" r="9" />
+
+                <path d="M12 11v5M12 7h.01" />
+
+            </svg>
+
+        </div>
+
+        <div>
+
+            <h4>About Saved Findings</h4>
+
+            <p>
+                Saved findings contain selected medical device
+                notices and risk review information. Open a
+                finding to review its details, make updates,
+                share it with customers or review customer feedback.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
