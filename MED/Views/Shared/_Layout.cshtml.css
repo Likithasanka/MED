@@ -1,48 +1,341 @@
-﻿/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-for details on configuring this project to bundle and minify static web assets. */
+﻿/* =========================================
+   ANDtr - Shared Layout Design
+========================================= */
 
-a.navbar-brand {
-  white-space: normal;
-  text-align: center;
-  word-break: break-all;
+/* Header */
+
+.med-header {
+    background: #123b5d;
+    color: #ffffff;
+    box-shadow: 0 3px 12px rgba(18, 59, 93, 0.15);
 }
 
-a {
-  color: #0077cc;
+.med-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 35px;
 }
 
-.btn-primary {
-  color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
+/* Brand */
+
+.med-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: #ffffff;
 }
 
-.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
-  color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
+    .med-brand:hover {
+        color: #ffffff;
+    }
+
+.med-brand-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #159bb5;
+    color: #ffffff;
+    border-radius: 12px;
 }
 
-.border-top {
-  border-top: 1px solid #e5e5e5;
-}
-.border-bottom {
-  border-bottom: 1px solid #e5e5e5;
-}
-
-.box-shadow {
-  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+.med-brand-name {
+    font-size: 30px;
+    font-weight: 750;
+    line-height: 1.1;
+    letter-spacing: 0.5px;
+    color: #ffffff;
 }
 
-button.accept-policy {
-  font-size: 1rem;
-  line-height: inherit;
+    .med-brand-name span {
+        color: #5dd5e5;
+    }
+
+.med-brand-subtitle {
+    font-size: 12px;
+    color: #c8dce9;
+    margin-top: 5px;
 }
 
-.footer {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  white-space: nowrap;
-  line-height: 60px;
+/* User Account */
+
+.med-account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.med-user-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.med-user-info {
+    display: flex;
+    flex-direction: column;
+    margin-right: 10px;
+}
+
+.med-user-name {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.med-user-role {
+    color: #b9d7e8;
+    font-size: 12px;
+}
+
+/* Login Button */
+
+.med-login-btn {
+    background: #08788e;
+    color: #ffffff;
+    border: 1px solid #159bb5;
+    border-radius: 7px;
+    padding: 10px 24px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+    .med-login-btn:hover {
+        background: #086477;
+        color: #ffffff;
+    }
+
+/* Logout Button */
+
+.med-logout-btn {
+    background: transparent;
+    border: 1px solid #aac5d9;
+    color: #ffffff;
+    padding: 9px 20px;
+    border-radius: 7px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+    .med-logout-btn:hover {
+        background: #dc3545;
+        border-color: #dc3545;
+        color: #ffffff;
+    }
+
+/* Navigation Bar */
+
+.med-navbar {
+    background: #123b5d;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 8px 25px;
+}
+
+.med-nav-links {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+    .med-nav-links .nav-link {
+        color: #e1edf5;
+        font-size: 14px;
+        font-weight: 500;
+        padding: 10px 16px;
+        border-radius: 6px;
+        transition: all 0.2s ease;
+    }
+
+        .med-nav-links .nav-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+
+        .med-nav-links .nav-link.active {
+            background: #08788e;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+.navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Main Content */
+
+.med-main {
+    flex: 1;
+    width: 100%;
+    background: #f4f7fb;
+}
+
+.med-content {
+    padding-top: 32px;
+    padding-bottom: 45px;
+}
+
+/* Footer */
+
+.med-footer {
+    background: #123b5d;
+    color: #c8dce9;
+    padding: 40px 0 0;
+}
+
+.med-footer-brand {
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+    .med-footer-brand span {
+        color: #5dd5e5;
+    }
+
+.med-footer-description {
+    font-size: 14px;
+    color: #c8dce9;
+    max-width: 430px;
+    margin-bottom: 10px;
+}
+
+.med-footer h5 {
+    color: #ffffff;
+    font-size: 16px;
+    margin-bottom: 18px;
+}
+
+.med-footer a {
+    display: block;
+    color: #c8dce9;
+    font-size: 14px;
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: color 0.2s ease;
+}
+
+    .med-footer a:hover {
+        color: #5dd5e5;
+    }
+
+/* Footer Bottom */
+
+.med-footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    margin-top: 30px;
+    padding: 20px 0;
+}
+
+    .med-footer-bottom p {
+        margin: 0;
+        font-size: 13px;
+        color: #c8dce9;
+    }
+
+/* Keyboard Accessibility */
+
+.med-brand:focus-visible,
+.med-nav-links .nav-link:focus-visible,
+.med-login-btn:focus-visible,
+.med-logout-btn:focus-visible,
+.med-footer a:focus-visible {
+    outline: 2px solid #5dd5e5;
+    outline-offset: 3px;
+}
+
+/* Tablet Responsive Design */
+
+@media (max-width: 1199px) {
+
+    .med-navbar {
+        padding: 10px 20px;
+    }
+
+    .med-nav-links {
+        padding-top: 12px;
+        padding-bottom: 8px;
+    }
+
+        .med-nav-links .nav-link {
+            padding: 12px 16px;
+        }
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 767px) {
+
+    .med-header-top {
+        padding: 15px;
+        flex-wrap: wrap;
+    }
+
+    .med-brand {
+        gap: 10px;
+    }
+
+    .med-brand-name {
+        font-size: 25px;
+    }
+
+    .med-brand-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .med-brand-subtitle {
+        font-size: 10px;
+    }
+
+    .med-account {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .med-user-avatar {
+        display: none;
+    }
+
+    .med-user-name {
+        font-size: 12px;
+    }
+
+    .med-user-role {
+        font-size: 11px;
+    }
+
+    .med-logout-btn,
+    .med-login-btn {
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+
+    .med-content {
+        padding-top: 22px;
+        padding-bottom: 30px;
+    }
+
+    .med-footer {
+        padding-top: 30px;
+    }
+
+    .med-footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
 }

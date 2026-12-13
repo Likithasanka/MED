@@ -2,83 +2,345 @@
     ViewData["Title"] = "Contact";
 }
 
-<div class="container mt-5 mb-5">
+<div class="med-contact-page">
 
-    <div class="text-center mb-5">
-        <h1 class="fw-bold">Contact Us</h1>
+    <!-- CONTACT HERO -->
 
-        <p class="lead text-muted">
-            Get in touch with the MED Project Team.
+    <section class="med-features-hero">
+
+        <div class="med-contact-hero-icon">
+
+            <svg width="38"
+                 height="38"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.6"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <rect x="3"
+                      y="5"
+                      width="18"
+                      height="14"
+                      rx="2" />
+
+                <path d="m3 7 9 6 9-6" />
+
+            </svg>
+
+        </div>
+
+        <span class="med-search-label">
+            GET IN TOUCH
+        </span>
+
+        <h1>Contact Us</h1>
+
+        <p>
+            Connect with the Medical Device Safety
+            and Recall Notice Platform Project Team.
         </p>
-    </div>
 
-    <div class="row justify-content-center">
+    </section>
 
-        <div class="col-md-8">
+    <!-- PROJECT TEAM INFORMATION -->
 
-            <div class="card shadow-sm border-0">
+    <section class="med-details-panel">
 
-                <div class="card-body p-4">
+        <div class="med-review-heading">
 
-                    <h3>MED Project Team</h3>
+            <div class="med-review-icon">
 
-                    <p>
-                        MED is a university software
-                        engineering project developed
-                        to support medical device
-                        safety and recall notice management.
-                    </p>
+                <svg width="28"
+                     height="28"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
 
-                    <hr />
+                    <circle cx="9" cy="7" r="3" />
 
-                    <h5>Project Name</h5>
+                    <path d="M3 20v-3a6 6 0 0 1 12 0v3" />
 
-                    <p>
-                        Medical Device Safety and
-                        Recall Notice Platform
-                    </p>
+                    <circle cx="18" cy="8" r="2" />
 
-                    <h5>Project Type</h5>
+                    <path d="M17 13a4 4 0 0 1 4 4v3" />
 
-                    <p>
-                        University Group Project
-                    </p>
+                </svg>
 
-                    <h5>Developed For</h5>
+            </div>
 
-                    <p>
-                        ANDtr
-                    </p>
+            <div>
 
-                    <h5>Institution</h5>
+                <h3>Project Team</h3>
 
-                    <p>
-                        CINEC Campus
-                    </p>
-
-                    <hr />
-
-                    <p class="text-muted">
-                        For project-related inquiries,
-                        please contact the project team
-                        through the university's
-                        official communication channels.
-                    </p>
-
-                    <a asp-controller="Home"
-                       asp-action="Index"
-                       class="btn btn-primary">
-
-                        Back to Home
-
-                    </a>
-
-                </div>
+                <p>
+                    University Software Engineering
+                    Group Project
+                </p>
 
             </div>
 
         </div>
 
-    </div>
+        <p class="med-contact-intro">
+
+            This platform was developed as a university
+            software engineering project to support
+            medical device safety and recall notice
+            management, organized risk reviews and
+            customer collaboration.
+
+        </p>
+
+        <!-- PROJECT INFORMATION GRID -->
+
+        <div class="med-contact-grid">
+
+            <!-- PROJECT NAME -->
+
+            <div class="med-details-item">
+
+                <svg width="26"
+                     height="26"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <rect x="5"
+                          y="4"
+                          width="14"
+                          height="17"
+                          rx="2" />
+
+                    <path d="M9 9h6M9 13h6M9 17h4" />
+
+                </svg>
+
+                <span>Project Name</span>
+
+                <strong>
+                    Medical Device Safety and
+                    Recall Notice Platform
+                </strong>
+
+            </div>
+
+            <!-- PROJECT TYPE -->
+
+            <div class="med-details-item">
+
+                <svg width="26"
+                     height="26"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="m2 10 10-5 10 5-10 5z" />
+
+                    <path d="M6 12v5c4 3 8 3 12 0v-5" />
+
+                    <path d="M22 10v6" />
+
+                </svg>
+
+                <span>Project Type</span>
+
+                <strong>
+                    University Group Project
+                </strong>
+
+            </div>
+
+            <!-- DEVELOPED FOR -->
+
+            <div class="med-details-item">
+
+                <svg width="26"
+                     height="26"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <rect x="4"
+                          y="3"
+                          width="16"
+                          height="18"
+                          rx="2" />
+
+                    <path d="M8 7h2M14 7h2" />
+
+                    <path d="M8 11h2M14 11h2" />
+
+                    <path d="M10 21v-5h4v5" />
+
+                </svg>
+
+                <span>Developed For</span>
+
+                <strong>ANDtr</strong>
+
+            </div>
+
+            <!-- INSTITUTION -->
+
+            <div class="med-details-item">
+
+                <svg width="26"
+                     height="26"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="m3 9 9-6 9 6" />
+
+                    <path d="M5 9v12h14V9" />
+
+                    <path d="M10 21v-6h4v6" />
+
+                    <path d="M8 12h1M15 12h1" />
+
+                </svg>
+
+                <span>Institution</span>
+
+                <strong>CINEC Campus</strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- HELP AND ASSISTANCE -->
+
+    <section class="med-details-panel">
+
+        <div class="med-review-heading">
+
+            <div class="med-review-icon">
+
+                <svg width="28"
+                     height="28"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M3 14v-3a9 9 0 0 1 18 0v3" />
+
+                    <rect x="3"
+                          y="12"
+                          width="4"
+                          height="7"
+                          rx="2" />
+
+                    <rect x="17"
+                          y="12"
+                          width="4"
+                          height="7"
+                          rx="2" />
+
+                    <path d="M17 19c0 2-2 3-5 3" />
+
+                </svg>
+
+            </div>
+
+            <div>
+
+                <h3>Help &amp; Assistance</h3>
+
+                <p>
+                    Project inquiries and platform guidance
+                </p>
+
+            </div>
+
+        </div>
+
+        <p class="med-contact-intro">
+
+            For project-related inquiries, please
+            contact the project team through the
+            university's official communication
+            channels.
+
+        </p>
+
+        <div class="med-contact-support">
+
+            <div class="med-contact-support-icon">
+
+                <svg width="24"
+                     height="24"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round">
+
+                    <circle cx="12" cy="12" r="9" />
+
+                    <path d="M12 11v5M12 7h.01" />
+
+                </svg>
+
+            </div>
+
+            <div>
+
+                <h4>Platform Guidance</h4>
+
+                <p>
+                    Visit the Features page to learn
+                    more about available platform
+                    functionalities and user access.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- NAVIGATION BUTTONS -->
+
+        <div class="med-review-actions">
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="btn med-search-submit">
+
+                &larr; Back to Home
+
+            </a>
+
+            <a asp-controller="Home"
+               asp-action="Features"
+               class="btn btn-outline-primary">
+
+                Explore Features &rarr;
+
+            </a>
+
+        </div>
+
+    </section>
 
 </div>

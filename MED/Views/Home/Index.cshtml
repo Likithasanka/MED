@@ -2,267 +2,335 @@
     ViewData["Title"] = "Home";
 }
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ANDtr - Medical Device Safety Platform</title>
+<div class="med-home">
 
-    <style>
-            * {
-                margin: 0;
-                padding: 0;
-                box-sizing: border-box;
-            }
+    <!-- Hero Section -->
 
-            body {
-                font-family: Arial, sans-serif;
-                background-color: #f4f7fb;
-                color: #333;
-            }
+    <section class="med-home-hero">
 
-            /* Navigation Bar */
-            header {
-                background-color: #123b5d;
-                color: white;
-                padding: 20px 8%;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-            }
+        <div class="med-hero-content">
 
-            nav a {
-                color: white;
-                text-decoration: none;
-                margin-left: 25px;
-            }
-
-            nav a:hover {
-                color: #45c4d9;
-            }
-
-            .login-btn {
-                background-color: #159bb5;
-                padding: 10px 20px;
-                border-radius: 5px;
-            }
-
-            /* Home Section */
-            .home {
-                min-height: 450px;
-                background-color: #dcecf5;
-                display: flex;
-                align-items: center;
-                padding: 60px 30px;
-            }
-
-            .home-content {
-                max-width: 650px;
-            }
-
-            .home h1 {
-                font-size: 38px;
-                color: #123b5d;
-                margin-bottom: 20px;
-            }
-
-            .home p {
-                font-size: 17px;
-                line-height: 1.7;
-                margin-bottom: 30px;
-            }
-
-            .start-btn {
-                background-color: #159bb5;
-                color: white;
-                text-decoration: none;
-                padding: 13px 25px;
-                border-radius: 5px;
-            }
-
-            .start-btn:hover {
-                background-color: #123b5d;
-            }
-
-            /* About Section */
-            .about {
-                text-align: center;
-                padding: 60px 10%;
-            }
-
-            .about h2,
-            .features h2,
-            .contact h2 {
-                color: #123b5d;
-                margin-bottom: 20px;
-            }
-
-            .about p {
-                line-height: 1.7;
-                max-width: 750px;
-                margin: auto;
-            }
-
-            /* Features Section */
-            .features {
-                background-color: #eaf2f7;
-                padding: 60px 8%;
-                text-align: center;
-            }
-
-            .feature-container {
-                display: grid;
-                grid-template-columns: repeat(4, 1fr);
-                gap: 20px;
-                margin-top: 30px;
-            }
-
-            .feature-box {
-                background-color: white;
-                padding: 30px 20px;
-                border-radius: 8px;
-                box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-                text-align: center;
-            }
-
-            .feature-box h3 {
-                color: #159bb5;
-                margin-bottom: 15px;
-            }
-
-            .feature-box p {
-                line-height: 1.6;
-            }
-
-            /* Contact Section */
-            .contact {
-                text-align: center;
-                padding: 50px;
-            }
-
-            /* Footer */
-            footer {
-                background-color: #123b5d;
-                color: white;
-                text-align: center;
-                padding: 18px;
-                padding-left: 30px;
-            }
-
-            /* Responsive Design */
-            
-                nav a {
-                    margin: 5px;
-                    display: inline-block;
-                }
-
-                .home h1 {
-                    font-size: 28px;
-                }
-
-                .feature-container {
-                    flex-direction: column;
-                    align-items: center;
-                }
-            
-    </style>
-</head>
-
-<body>
-
-    <!-- Home Section -->
-    <section class="home" id="home">
-
-        <div class="home-content">
+            <span class="med-hero-label">
+                MEDICAL DEVICE SAFETY
+            </span>
 
             <h1>
-                Medical Device Safety & Recall Notice Platform
+                Medical Device Safety &amp;
+                Recall Notice Platform
             </h1>
 
             <p>
-                A smart platform to search, review and manage
-                medical device safety and recall notices.
-                Helping employees identify risks and share
-                important findings with customers.
+                Search, review and manage medical device
+                safety alerts and recall notices through
+                one organized platform.
             </p>
 
-            <a href="@Url.Action("Login", "Account")" class="start-btn">
-                Get Started
-            </a>
+            <p>
+                Helping employees identify risks,
+                manage findings and collaborate
+                with customers.
+            </p>
+
+            <div class="med-hero-actions">
+
+                @if (User.IsInRole("Employee"))
+                {
+                    <a asp-controller="Notices"
+                       asp-action="Index"
+                       class="btn btn-primary">
+
+                        Search Notices &rarr;
+
+                    </a>
+                }
+                else if (User.IsInRole("Customer"))
+                {
+                    <a asp-controller="Customer"
+                       asp-action="Index"
+                       class="btn btn-primary">
+
+                        Shared Findings &rarr;
+
+                    </a>
+                }
+                else
+                {
+                    <a asp-controller="Account"
+                       asp-action="Login"
+                       class="btn btn-primary">
+
+                        Get Started &rarr;
+
+                    </a>
+                }
+
+                <a asp-controller="Home"
+                   asp-action="About"
+                   class="btn btn-outline-primary">
+
+                    Learn More
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="med-hero-visual">
+
+            <div class="med-hero-shield">
+
+                <svg width="110"
+                     height="110"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.3"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z" />
+
+                    <path d="M9 12l2 2 4-4" />
+
+                </svg>
+
+            </div>
+
+            <h3>Safety First</h3>
+
+            <p>
+                Review. Manage. Collaborate.
+            </p>
 
         </div>
 
     </section>
 
     <!-- About Section -->
-    <section class="about" id="about">
 
-        <h2>About Our Platform</h2>
+    <section class="med-home-section">
 
-        <p>
-            ANDtr provides a platform for company employees
-            to search medical device safety notices, review
-            relevant information and manage risk analysis findings.
-            Customers can also view shared findings and provide feedback.
-        </p>
+        <div class="med-section-heading">
+
+            <span>ABOUT OUR PLATFORM</span>
+
+            <h2>Supporting Medical Device Safety</h2>
+
+            <p>
+                ANDtr provides an organized environment
+                for reviewing medical device safety
+                information and managing relevant findings.
+            </p>
+
+        </div>
+
+        <div class="med-about-panel">
+
+            <p>
+                The platform allows employees to search
+                safety and recall notices, organize risk
+                reviews, add comments and store findings.
+                Relevant information can be shared with
+                customers for review and feedback.
+            </p>
+
+            <a asp-controller="Home"
+               asp-action="About"
+               class="btn btn-outline-primary">
+
+                About Our Platform
+
+            </a>
+
+        </div>
 
     </section>
 
     <!-- Features Section -->
-    <section class="features" id="features">
 
-        <h2>Our Features</h2>
+    <section class="med-home-section">
 
-        <div class="feature-container">
+        <div class="med-section-heading">
 
-            <div class="feature-box">
-                <h3>Notice Search</h3>
+            <span>PLATFORM CAPABILITIES</span>
+
+            <h2>Our Key Features</h2>
+
+            <p>
+                Essential tools for medical device
+                safety notice management.
+            </p>
+
+        </div>
+
+        <div class="med-feature-grid">
+
+            <!-- Feature 01 -->
+
+            <article class="med-feature-card">
+
+                <div class="med-feature-icon">
+
+                    <svg width="30" height="30"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8">
+
+                        <circle cx="10" cy="10" r="6" />
+
+                        <path d="m15 15 6 6" />
+
+                    </svg>
+
+                </div>
+
+                <h3>Search Notices</h3>
+
                 <p>
-                    Search medical device safety and recall notices easily.
+                    Find relevant medical device safety
+                    alerts and recall notices using
+                    keyword searches.
                 </p>
-            </div>
 
-            <div class="feature-box">
-                <h3>Risk Analysis</h3>
+            </article>
+
+            <!-- Feature 02 -->
+
+            <article class="med-feature-card">
+
+                <div class="med-feature-icon">
+
+                    <svg width="30" height="30"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8">
+
+                        <rect x="5" y="4"
+                              width="14" height="17"
+                              rx="2" />
+
+                        <path d="m8 12 3 3 5-6" />
+
+                    </svg>
+
+                </div>
+
+                <h3>Risk Reviews</h3>
+
                 <p>
-                    Review and organise relevant safety information.
+                    Select relevant notices and
+                    organize them into structured
+                    risk review groups.
                 </p>
-            </div>
 
-            <div class="feature-box">
+            </article>
+
+            <!-- Feature 03 -->
+
+            <article class="med-feature-card">
+
+                <div class="med-feature-icon">
+
+                    <svg width="30" height="30"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8">
+
+                        <path d="M5 3h10l4 4v14H5z" />
+
+                        <path d="M14 3v5h5M8 12h8M8 16h8" />
+
+                    </svg>
+
+                </div>
+
                 <h3>Manage Findings</h3>
-                <p>
-                    Add comments and save important findings.
-                </p>
-            </div>
 
-            <div class="feature-box">
-                <h3>Share Findings</h3>
                 <p>
-                    Share findings with customers and receive feedback.
+                    Add comments, save findings and
+                    manage information related to
+                    medical device safety reviews.
                 </p>
-            </div>
+
+            </article>
+
+            <!-- Feature 04 -->
+
+            <article class="med-feature-card">
+
+                <div class="med-feature-icon">
+
+                    <svg width="30" height="30"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8">
+
+                        <circle cx="9" cy="7" r="3" />
+
+                        <path d="M3 20v-3a6 6 0 0 1 12 0v3" />
+
+                        <circle cx="18" cy="8" r="2" />
+
+                        <path d="M17 13a4 4 0 0 1 4 4v3" />
+
+                    </svg>
+
+                </div>
+
+                <h3>Customer Collaboration</h3>
+
+                <p>
+                    Share relevant findings with
+                    customers and receive feedback
+                    through the platform.
+                </p>
+
+            </article>
+
+        </div>
+
+        <div class="med-section-button">
+
+            <a asp-controller="Home"
+               asp-action="Features"
+               class="btn btn-outline-primary">
+
+                Explore All Features
+
+            </a>
 
         </div>
 
     </section>
 
     <!-- Contact Section -->
-    <section class="contact" id="contact">
 
-        <h2>Contact Us</h2>
+    <section class="med-home-contact">
 
-        <p>ANDtr - Medical Device Safety Platform</p>
+        <div>
+
+            <h2>Need More Information?</h2>
+
+            <p>
+                Learn more about the ANDtr
+                Medical Device Safety Platform.
+            </p>
+
+        </div>
+
+        <a asp-controller="Home"
+           asp-action="Contact"
+           class="btn btn-primary">
+
+            Contact Us &rarr;
+
+        </a>
 
     </section>
 
-    <!-- Footer -->
-    <footer>
-
-        <p>&copy; 2026 ANDtr. All Rights Reserved.</p>
-
-    </footer>
-
-</body>
-</html>
+</div>
