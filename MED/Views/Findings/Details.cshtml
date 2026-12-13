@@ -1,48 +1,508 @@
 ﻿@model Finding
-
 @inject MED.Services.MedStore Store
 
 @{
     ViewData["Title"] = "Finding Details";
-    var review = Store.Read(d => d.Reviews.FirstOrDefault(r => r.Id == Model.ReviewId));
-    var notices = Store.Read(d => d.Notices.ToList());
-    var comments = Store.Read(d => d.NoticeComments.Where(c => c.EmployeeId == Model.EmployeeId).ToList());
+
+    var review = Store.Read(d =>
+        d.Reviews.FirstOrDefault(r => r.Id == Model.ReviewId));
+
+    var notices = Store.Read(d =>
+        d.Notices.ToList());
+
+    var comments = Store.Read(d =>
+        d.NoticeComments
+            .Where(c => c.EmployeeId == Model.EmployeeId)
+            .ToList());
+
+    var relatedNotices = notices
+        .Where(n => review != null &&
+                    review.NoticeIds.Contains(n.Id))
+        .ToList();
+
+    var relatedCommentCount = comments.Count(c =>
+        relatedNotices.Any(n => n.Id == c.NoticeId));
 }
 
-<h2>@Model.Title</h2>
+<div class="med-finding-details-page">
 
-<p>@Model.Summary</p>
+    <a asp-controller="Findings"
+       asp-action="Index"
+       class="med-finding-back">
+        &larr; Back to My Findings
+    </a>
 
-<h4>Related Notices</h4>
+    <!-- Page Heading -->
 
-@if (review != null)
-{
-    @foreach (var id in review.NoticeIds)
-    {
-        var n = notices.FirstOrDefault(x => x.Id == id);
+    <div class="med-finding-heading">
 
-        if (n != null)
-        {
-            <div class="card mb-2">
-                <div class="card-body">
-                    <strong>@n.Title</strong>
+        <span class="med-search-label">
+            FINDING MANAGEMENT
+        </span>
 
-                    <p>@n.Device | @n.Type | @n.Date.ToString("yyyy-MM-dd")</p>
+        <h1>Finding Details</h1>
 
-                    <p>@n.Description</p>
+        <p>
+            Review saved findings, associated medical device notices
+            and employee observations.
+        </p>
 
-                    @foreach (var c in comments.Where(x => x.NoticeId == id))
-                    {
-                        <p>Employee comment: @c.Text</p>
-                    }
-                </div>
+    </div>
+
+    <!-- Finding Overview -->
+
+    <section class="med-finding-overview">
+
+        <div class="med-finding-header">
+
+            <div class="med-finding-icon">
+
+                <svg width="27" height="27"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <path d="M14 2v6h6M8 13h8M8 17h8" />
+
+                </svg>
+
             </div>
+
+            <div class="med-finding-title">
+
+                <span class="med-notice-badge med-badge-safety">
+                    Saved Finding
+                </span>
+
+                <h2>@Model.Title</h2>
+
+                @if (review != null)
+                {
+                    <p>
+                        Risk Review Group: @review.Title
+                    </p>
+                }
+
+            </div>
+
+        </div>
+
+        <!-- Finding Summary -->
+
+        <div class="med-finding-summary">
+
+            <h3>Finding Summary</h3>
+
+            @if (string.IsNullOrWhiteSpace(Model.Summary))
+            {
+                <p class="med-finding-muted">
+                    No summary has been provided.
+                </p>
+            }
+            else
+            {
+                <p class="med-finding-text">@Model.Summary</p>
+            }
+
+        </div>
+
+        <!-- Statistics -->
+
+        <div class="med-finding-stats">
+
+            <div class="med-finding-stat">
+
+                <span>Associated Notices</span>
+
+                <strong>@relatedNotices.Count</strong>
+
+            </div>
+
+            <div class="med-finding-stat">
+
+                <span>Employee Comments</span>
+
+                <strong>@relatedCommentCount</strong>
+
+            </div>
+
+            <div class="med-finding-stat">
+
+                <span>Risk Review Group</span>
+
+                <strong class="med-finding-stat-title">
+                    @(review != null ? review.Title : "Unavailable")
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Finding Actions -->
+
+    <section class="med-finding-actions-panel">
+
+        <div class="med-finding-section-heading">
+
+            <div>
+
+                <h2>Manage Finding</h2>
+
+                <p>
+                    Share, update or review customer feedback
+                    for this finding.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="med-finding-actions">
+
+            <a asp-controller="Sharing"
+               asp-action="Index"
+               asp-route-findingId="@Model.Id"
+               class="med-finding-button med-finding-primary">
+
+                <svg width="18" height="18"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <circle cx="18" cy="5" r="3" />
+                    <circle cx="6" cy="12" r="3" />
+                    <circle cx="18" cy="19" r="3" />
+                    <path d="m8.7 10.5 6.6-4M8.7 13.5l6.6 4" />
+
+                </svg>
+
+                Share with Customer
+
+            </a>
+
+            <a asp-controller="Management"
+               asp-action="Edit"
+               asp-route-id="@Model.Id"
+               class="med-finding-button med-finding-secondary">
+
+                <svg width="18" height="18"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="m16 3 5 5-12 12H4v-5z" />
+                    <path d="m13 6 5 5" />
+
+                </svg>
+
+                Edit Finding
+
+            </a>
+
+            <a asp-controller="Feedback"
+               asp-action="Index"
+               asp-route-findingId="@Model.Id"
+               class="med-finding-button med-finding-feedback">
+
+                <svg width="18" height="18"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
+                    8.5 8.5 0 0 1-7.6 4.7
+                    8.4 8.4 0 0 1-3.8-.9L3 21
+                    l1.9-5.7a8.4 8.4 0 0 1-.9-3.8
+                    8.5 8.5 0 0 1 4.7-7.6
+                    8.4 8.4 0 0 1 3.8-.9h.5
+                    a8.5 8.5 0 0 1 8 8z" />
+
+                </svg>
+
+                Customer Feedback
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Related Notices -->
+
+    <div class="med-finding-section-heading">
+
+        <div>
+
+            <h2>Associated Notices</h2>
+
+            <p>
+                Medical device safety and recall notices
+                included in this finding.
+            </p>
+
+        </div>
+
+        <span class="med-finding-count">
+
+            @relatedNotices.Count
+            @(relatedNotices.Count == 1 ? "notice" : "notices")
+
+        </span>
+
+    </div>
+
+    @if (relatedNotices.Count == 0)
+    {
+        <div class="med-finding-empty">
+
+            <div class="med-finding-empty-icon">
+
+                <svg width="28" height="28"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round">
+
+                    <rect x="5" y="3" width="14" height="18" rx="2" />
+                    <path d="M9 8h6M9 12h6M9 16h4" />
+
+                </svg>
+
+            </div>
+
+            <h3>No associated notices</h3>
+
+            <p>
+                There are currently no available notices
+                associated with this finding.
+            </p>
+
+        </div>
+    }
+    else
+    {
+        @foreach (var n in relatedNotices)
+        {
+            var noticeComments = comments
+                .Where(c => c.NoticeId == n.Id)
+                .ToList();
+
+            var badgeClass = n.Type == "Recall"
+                ? "med-badge-recall"
+                : "med-badge-safety";
+
+            <article class="med-finding-notice">
+
+                <div class="med-finding-notice-header">
+
+                    <div class="med-finding-icon">
+
+                        <svg width="24" height="24"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <path d="M14 2v6h6M8 13h8M8 17h8" />
+
+                        </svg>
+
+                    </div>
+
+                    <div class="med-finding-notice-title">
+
+                        <span class="med-notice-badge @badgeClass">
+                            @n.Type
+                        </span>
+
+                        <h3>@n.Title</h3>
+
+                    </div>
+
+                </div>
+
+                <!-- Notice Information -->
+
+                <div class="med-finding-notice-grid">
+
+                    <div class="med-finding-notice-item">
+
+                        <span>Medical Device</span>
+
+                        <strong>@n.Device</strong>
+
+                    </div>
+
+                    <div class="med-finding-notice-item">
+
+                        <span>Notice Type</span>
+
+                        <strong>@n.Type</strong>
+
+                    </div>
+
+                    <div class="med-finding-notice-item">
+
+                        <span>Notice Date</span>
+
+                        <strong>
+                            @n.Date.ToString("yyyy-MM-dd")
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <!-- Notice Description -->
+
+                <div class="med-finding-description">
+
+                    <h4>Notice Description</h4>
+
+                    <p class="med-finding-text">@n.Description</p>
+
+                </div>
+
+                <!-- Employee Comments -->
+
+                <div class="med-finding-comments">
+
+                    <div class="med-finding-comments-heading">
+
+                        <h4>
+
+                            <svg width="18" height="18"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round">
+
+                                <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5
+                                8.4 8.4 0 0 1-3.8-.9L3 21
+                                l1.9-5.7a8.5 8.5 0 1 1 16.1-3.8z" />
+
+                            </svg>
+
+                            Employee Comments
+
+                        </h4>
+
+                        <span class="med-finding-count">
+                            @noticeComments.Count
+                        </span>
+
+                    </div>
+
+                    @if (noticeComments.Count == 0)
+                    {
+                        <div class="med-finding-comment-empty">
+                            No employee comments have been added
+                            to this notice.
+                        </div>
+                    }
+                    else
+                    {
+                        @foreach (var c in noticeComments)
+                        {
+                            <div class="med-finding-comment">
+
+                                <div class="med-finding-comment-author">
+
+                                    <div class="med-finding-avatar">
+
+                                        <svg width="17" height="17"
+                                             viewBox="0 0 24 24"
+                                             fill="none"
+                                             stroke="currentColor"
+                                             stroke-width="1.8"
+                                             stroke-linecap="round">
+
+                                            <circle cx="12" cy="8" r="4" />
+                                            <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
+
+                                        </svg>
+
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            Employee Observation
+                                        </strong>
+
+                                        <small>
+                                            @c.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                                <p class="med-finding-text">@c.Text</p>
+
+                            </div>
+                        }
+                    }
+
+                </div>
+
+            </article>
         }
     }
-}
 
-<a asp-controller="Sharing" asp-action="Index" asp-route-findingId="@Model.Id" class="btn btn-primary">Share with Customer</a>
+    <!-- Information Panel -->
 
-<a asp-controller="Management" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Edit Finding</a>
+    <div class="med-finding-info">
 
-<a asp-controller="Feedback" asp-action="Index" asp-route-findingId="@Model.Id" class="btn btn-outline-info">Customer Feedback</a>
+        <div class="med-finding-info-icon">
+
+            <svg width="20" height="20"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round">
+
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 11v5M12 7h.01" />
+
+            </svg>
+
+        </div>
+
+        <div>
+
+            <h3>Finding Management</h3>
+
+            <p>
+                Review the finding information before sharing it
+                with customers. You can update the finding and
+                access customer feedback using the available actions.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
