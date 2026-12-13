@@ -2,6 +2,42 @@
 
 @{
     ViewData["Title"] = "Search Notices";
+
+    var devices = ViewBag.Devices as List<string>
+        ?? new List<string>();
+
+    string selectedDevice = ViewBag.Device ?? "";
+    string selectedSort = ViewBag.SortOrder ?? "newest";
+    string startDate = ViewBag.StartDate ?? "";
+    string endDate = ViewBag.EndDate ?? "";
+    string searchError = ViewBag.SearchError ?? "";
+
+    var activeFilters = 0;
+
+    if (!string.IsNullOrWhiteSpace((string?)ViewBag.Keyword))
+    {
+        activeFilters++;
+    }
+
+    if (!string.IsNullOrWhiteSpace((string?)ViewBag.Type))
+    {
+        activeFilters++;
+    }
+
+    if (!string.IsNullOrWhiteSpace(selectedDevice))
+    {
+        activeFilters++;
+    }
+
+    if (!string.IsNullOrWhiteSpace(startDate))
+    {
+        activeFilters++;
+    }
+
+    if (!string.IsNullOrWhiteSpace(endDate))
+    {
+        activeFilters++;
+    }
 }
 
 <div class="med-search-page">
@@ -105,6 +141,227 @@
 
             </div>
 
+            <!-- ADVANCED SEARCH SECTION -->
+
+            <section class="med-advanced-search">
+
+                <div class="med-advanced-heading">
+
+                    <div class="med-advanced-heading-content">
+
+                        <div class="med-advanced-icon">
+
+                            <svg width="22"
+                                 height="22"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.7"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round">
+
+                                <path d="M4 7h16M4 12h16M4 17h16" />
+
+                                <circle cx="8"
+                                        cy="7"
+                                        r="2"
+                                        fill="#e0f2f5" />
+
+                                <circle cx="15"
+                                        cy="12"
+                                        r="2"
+                                        fill="#e0f2f5" />
+
+                                <circle cx="10"
+                                        cy="17"
+                                        r="2"
+                                        fill="#e0f2f5" />
+
+                            </svg>
+
+                        </div>
+
+                        <div>
+
+                            <h2>Advanced Search Filters</h2>
+
+                            <p>
+                                Refine your results using additional
+                                search criteria.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    @if (activeFilters > 0)
+                    {
+                        <span class="med-advanced-filter-count">
+
+                            @activeFilters
+                            @(activeFilters == 1
+                                ? "active filter"
+                                : "active filters")
+
+                        </span>
+                    }
+
+                </div>
+
+                <div class="med-advanced-grid">
+
+                    <!-- MEDICAL DEVICE -->
+
+                    <div class="med-search-field">
+
+                        <label for="device">
+                            Medical Device
+                        </label>
+
+                        <select id="device"
+                                name="device"
+                                class="form-select">
+
+                            <option value="">
+                                All devices
+                            </option>
+
+                            @foreach (var device in devices)
+                            {
+                                <option value="@device"
+                                        selected="@(string.Equals(
+                                            selectedDevice,
+                                            device,
+                                            StringComparison.OrdinalIgnoreCase))">
+
+                                    @device
+
+                                </option>
+                            }
+
+                        </select>
+
+                    </div>
+
+                    <!-- SORT ORDER -->
+
+                    <div class="med-search-field">
+
+                        <label for="sortOrder">
+                            Sort Results
+                        </label>
+
+                        <select id="sortOrder"
+                                name="sortOrder"
+                                class="form-select">
+
+                            <option value="newest"
+                                    selected="@(selectedSort == "newest")">
+
+                                Newest first
+
+                            </option>
+
+                            <option value="oldest"
+                                    selected="@(selectedSort == "oldest")">
+
+                                Oldest first
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- START DATE -->
+
+                    <div class="med-search-field">
+
+                        <label for="startDate">
+                            Start Date
+                        </label>
+
+                        <input type="date"
+                               id="startDate"
+                               name="startDate"
+                               value="@startDate"
+                               class="form-control med-advanced-date" />
+
+                    </div>
+
+                    <!-- END DATE -->
+
+                    <div class="med-search-field">
+
+                        <label for="endDate">
+                            End Date
+                        </label>
+
+                        <input type="date"
+                               id="endDate"
+                               name="endDate"
+                               value="@endDate"
+                               class="form-control med-advanced-date" />
+
+                    </div>
+
+                </div>
+
+                <div class="med-advanced-help">
+
+                    <svg width="17"
+                         height="17"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         stroke-linecap="round">
+
+                        <circle cx="12"
+                                cy="12"
+                                r="9" />
+
+                        <path d="M12 11v5M12 7h.01" />
+
+                    </svg>
+
+                    <span>
+                        You can combine multiple filters.
+                        Leave optional fields empty to include
+                        a wider range of notices.
+                    </span>
+
+                </div>
+
+            </section>
+
+            <!-- VALIDATION MESSAGE -->
+            @if (!string.IsNullOrWhiteSpace(searchError))
+            {
+                <div class="med-advanced-error"
+                     role="alert">
+
+                    <svg width="20"
+                         height="20"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round">
+
+                        <circle cx="12"
+                                cy="12"
+                                r="9" />
+
+                        <path d="M12 7v6M12 17h.01" />
+
+                    </svg>
+
+                    <span>@searchError</span>
+
+                </div>
+            }
+
             <!-- SEARCH ACTIONS -->
 
             <div class="med-search-actions">
@@ -146,153 +403,162 @@
 
     </div>
 
-    <!-- RESULTS HEADING -->
-
-    <div class="med-results-heading">
-
-        <h2>Search Results</h2>
-
-        <span class="med-results-count">
-
-            @Model.Count
-            @(Model.Count == 1 ? "notice found" : "notices found")
-
-        </span>
-
-    </div>
-
-    <!-- EMPTY RESULTS -->
-    @if (Model.Count == 0)
+    @if (string.IsNullOrWhiteSpace(searchError))
     {
-        <div class="med-search-empty">
+        <!-- RESULTS HEADING -->
 
-            <div class="med-empty-icon">
+        <div class="med-results-heading">
 
-                <svg width="48"
-                     height="48"
-                     viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="1.5"
-                     stroke-linecap="round">
+            <h2>Search Results</h2>
 
-                    <circle cx="10"
-                            cy="10"
-                            r="6" />
+            <span class="med-results-count">
 
-                    <path d="m15 15 6 6" />
+                @Model.Count
+                @(Model.Count == 1
+                    ? "notice found"
+                    : "notices found")
 
-                </svg>
-
-            </div>
-
-            <h3>No notices found</h3>
-
-            <p>
-                Try a different keyword or change
-                the selected notice type.
-            </p>
-
-            <a asp-controller="Notices"
-               asp-action="Index"
-               class="btn btn-primary">
-
-                Clear Search
-
-            </a>
+            </span>
 
         </div>
-    }
 
-    <!-- NOTICE RESULTS -->
-    @foreach (var n in Model)
-    {
-        <article class="med-notice-card">
+        <!-- EMPTY RESULTS -->
+        @if (Model.Count == 0)
+        {
+            <div class="med-search-empty">
 
-            <div class="med-notice-icon">
+                <div class="med-empty-icon">
 
-                <svg width="30"
-                     height="30"
-                     viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="1.6"
-                     stroke-linecap="round"
-                     stroke-linejoin="round">
+                    <svg width="48"
+                         height="48"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.5"
+                         stroke-linecap="round">
 
-                    <path d="M5 3h10l4 4v14H5z" />
+                        <circle cx="10"
+                                cy="10"
+                                r="6" />
 
-                    <path d="M14 3v5h5" />
+                        <path d="m15 15 6 6" />
 
-                    <path d="M8 12h8M8 16h8" />
-
-                </svg>
-
-            </div>
-
-            <div class="med-notice-content">
-
-                <h3>@n.Title</h3>
-
-                <div class="med-notice-meta">
-
-                    <span>
-                        <strong>Device:</strong>
-                        @n.Device
-                    </span>
-
-                    <span>
-                        <strong>Date:</strong>
-                        @n.Date.ToString("yyyy-MM-dd")
-                    </span>
+                    </svg>
 
                 </div>
 
-                <div class="med-notice-type">
+                <h3>No notices found</h3>
 
-                    @if (n.Type == "Safety")
-                    {
-                        <span class="med-notice-badge med-badge-safety">
+                <p>
+                    Try a different keyword, medical device,
+                    notice type or date range.
+                </p>
 
-                            Safety Alert
+                <a asp-controller="Notices"
+                   asp-action="Index"
+                   class="btn btn-primary">
 
-                        </span>
-                    }
-                    else if (n.Type == "Recall")
-                    {
-                        <span class="med-notice-badge med-badge-recall">
-
-                            Recall Notice
-
-                        </span>
-                    }
-                    else
-                    {
-                        <span class="med-notice-badge">
-
-                            @n.Type
-
-                        </span>
-                    }
-
-                </div>
-
-            </div>
-
-            <div class="med-notice-actions">
-
-                <a asp-controller="NoticeManagement"
-                   asp-action="Details"
-                   asp-route-id="@n.Id"
-                   class="btn btn-outline-primary">
-
-                    View Details &rarr;
+                    Clear Search
 
                 </a>
 
             </div>
+        }
 
-        </article>
+        <!-- NOTICE RESULTS -->
+        @foreach (var n in Model)
+        {
+            <article class="med-notice-card">
+
+                <div class="med-notice-icon">
+
+                    <svg width="30"
+                         height="30"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.6"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="M5 3h10l4 4v14H5z" />
+
+                        <path d="M14 3v5h5" />
+
+                        <path d="M8 12h8M8 16h8" />
+
+                    </svg>
+
+                </div>
+
+                <div class="med-notice-content">
+
+                    <h3>@n.Title</h3>
+
+                    <div class="med-notice-meta">
+
+                        <span>
+
+                            <strong>Device:</strong>
+                            @n.Device
+
+                        </span>
+
+                        <span>
+
+                            <strong>Date:</strong>
+                            @n.Date.ToString("yyyy-MM-dd")
+
+                        </span>
+
+                    </div>
+
+                    <div class="med-notice-type">
+
+                        @if (n.Type == "Safety")
+                        {
+                            <span class="med-notice-badge med-badge-safety">
+
+                                Safety Alert
+
+                            </span>
+                        }
+                        else if (n.Type == "Recall")
+                        {
+                            <span class="med-notice-badge med-badge-recall">
+
+                                Recall Notice
+
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="med-notice-badge">
+
+                                @n.Type
+
+                            </span>
+                        }
+
+                    </div>
+
+                </div>
+
+                <div class="med-notice-actions">
+
+                    <a asp-controller="NoticeManagement"
+                       asp-action="Details"
+                       asp-route-id="@n.Id"
+                       class="btn btn-outline-primary">
+
+                        View Details &rarr;
+
+                    </a>
+
+                </div>
+
+            </article>
+        }
     }
 
 </div>

@@ -2,33 +2,373 @@
 
 @{
     ViewData["Title"] = "Share Finding";
+
+    var customers = Model
+        .OrderBy(u => u.Name)
+        .ToList();
+
+    var customerCount = customers.Count;
 }
 
-<h2>Share Finding</h2>
+<div class="med-sharing-page">
 
-<form asp-action="Share" method="post">
+    <!-- Back Navigation -->
 
-    @Html.AntiForgeryToken()
+    <a asp-controller="Findings"
+       asp-action="Details"
+       asp-route-id="@ViewBag.FindingId"
+       class="med-sharing-back">
 
-    <input type="hidden"
-           name="findingId"
-           value="@ViewBag.FindingId" />
+        &larr; Back to Finding Details
 
-    <select name="customerId"
-            class="form-select mb-2"
-            required>
+    </a>
 
-        @foreach (var u in Model)
-        {
-            <option value="@u.Id">
-                @u.Name (@u.Email)
-            </option>
-        }
+    <!-- Page Heading -->
 
-    </select>
+    <div class="med-sharing-heading">
 
-    <button class="btn btn-primary">
-        Share
-    </button>
+        <span class="med-search-label">
+            CUSTOMER COLLABORATION
+        </span>
 
-</form>
+        <h1>Share Finding</h1>
+
+        <p>
+            Share your medical device safety findings with
+            customers for review and feedback.
+        </p>
+
+    </div>
+
+    <!-- Overview Panel -->
+
+    <section class="med-sharing-overview">
+
+        <div class="med-sharing-overview-icon">
+
+            <svg width="30" height="30"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+
+                <path d="M8.7 10.5l6.6-4
+                M8.7 13.5l6.6 4" />
+
+            </svg>
+
+        </div>
+
+        <div class="med-sharing-overview-content">
+
+            <h2>Share with a Customer</h2>
+
+            <p>
+                Provide a customer with access to this
+                finding and its associated review information.
+            </p>
+
+            <div class="med-sharing-meta">
+
+                <span>
+                    Finding ID: #@ViewBag.FindingId
+                </span>
+
+                <span>
+                    @customerCount
+                    @(customerCount == 1
+                        ? "available customer"
+                        : "available customers")
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Main Content -->
+
+    <div class="med-sharing-grid">
+
+        <!-- Customer Selection Panel -->
+
+        <section class="med-sharing-panel">
+
+            <div class="med-sharing-panel-heading">
+
+                <div class="med-sharing-small-icon">
+
+                    <svg width="23" height="23"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <circle cx="12" cy="8" r="4" />
+
+                        <path d="M5 21v-2a7 7 0 0 1
+                        14 0v2" />
+
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <h2>Select Customer</h2>
+
+                    <p>
+                        Choose the customer who should
+                        receive this finding.
+                    </p>
+
+                </div>
+
+            </div>
+
+            @if (customerCount > 0)
+            {
+                <form asp-controller="Sharing"
+                      asp-action="Share"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden"
+                           name="findingId"
+                           value="@ViewBag.FindingId" />
+
+                    <div class="med-sharing-field">
+
+                        <label for="customerId">
+
+                            Customer
+                            <span class="med-sharing-required">
+                                *
+                            </span>
+
+                        </label>
+
+                        <select id="customerId"
+                                name="customerId"
+                                class="form-select"
+                                required>
+
+                            <option value="" selected disabled>
+                                Select a customer
+                            </option>
+
+                            @foreach (var u in customers)
+                            {
+                                <option value="@u.Id">
+
+                                    @u.Name (@u.Email)
+
+                                </option>
+                            }
+
+                        </select>
+
+                        <small>
+                            Select a registered customer
+                            from the available accounts.
+                        </small>
+
+                    </div>
+
+                    <div class="med-sharing-note">
+
+                        <svg width="20" height="20"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.7"
+                             stroke-linecap="round">
+
+                            <circle cx="12" cy="12" r="9" />
+
+                            <path d="M12 11v5M12 7h.01" />
+
+                        </svg>
+
+                        <p>
+                            The selected customer will be able
+                            to view this finding and submit
+                            feedback through their dashboard.
+                        </p>
+
+                    </div>
+
+                    <div class="med-sharing-actions">
+
+                        <button type="submit"
+                                class="med-sharing-primary">
+
+                            <svg width="18" height="18"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round">
+
+                                <path d="M22 2L7 17
+                                M22 2l-7 20-4-9-9-4z" />
+
+                            </svg>
+
+                            Share Finding
+
+                        </button>
+
+                        <a asp-controller="Findings"
+                           asp-action="Details"
+                           asp-route-id="@ViewBag.FindingId"
+                           class="med-sharing-secondary">
+
+                            Cancel
+
+                        </a>
+
+                    </div>
+
+                </form>
+            }
+            else
+            {
+                <div class="med-sharing-empty">
+
+                    <h3>No customers available</h3>
+
+                    <p>
+                        There are currently no registered
+                        customer accounts available for sharing.
+                    </p>
+
+                    <a asp-controller="Findings"
+                       asp-action="Details"
+                       asp-route-id="@ViewBag.FindingId"
+                       class="med-sharing-secondary">
+
+                        Back to Finding Details
+
+                    </a>
+
+                </div>
+            }
+
+        </section>
+
+        <!-- Sharing Guidance -->
+
+        <aside class="med-sharing-panel">
+
+            <div class="med-sharing-panel-heading">
+
+                <div class="med-sharing-small-icon">
+
+                    <svg width="23" height="23"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="M12 22s8-4 8-11V5
+                        l-8-3-8 3v6
+                        c0 7 8 11 8 11z" />
+
+                        <path d="M9 12l2 2 4-4" />
+
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <h2>Sharing Information</h2>
+
+                    <p>Customer access and permissions.</p>
+
+                </div>
+
+            </div>
+
+            <div class="med-sharing-permissions">
+
+                <h3>Customers can:</h3>
+
+                <ul>
+                    <li>View the shared finding.</li>
+                    <li>Read associated safety notices.</li>
+                    <li>Review finding summaries.</li>
+                    <li>Read relevant employee comments.</li>
+                    <li>Submit customer feedback.</li>
+                </ul>
+
+            </div>
+
+            <div class="med-sharing-security">
+
+                <h3>Controlled Sharing</h3>
+
+                <p>
+                    Findings are shared with selected customer
+                    accounts. Duplicate sharing records are
+                    prevented by the system.
+                </p>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+    <!-- Information Panel -->
+
+    <div class="med-sharing-information">
+
+        <div class="med-sharing-small-icon">
+
+            <svg width="20" height="20"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 stroke-linecap="round">
+
+                <circle cx="12" cy="12" r="9" />
+
+                <path d="M12 11v5M12 7h.01" />
+
+            </svg>
+
+        </div>
+
+        <div>
+
+            <h3>About Customer Collaboration</h3>
+
+            <p>
+                Sharing findings supports communication
+                between employees and customers during
+                medical device safety and risk reviews.
+                Customer responses can be reviewed through
+                the Customer Feedback page.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
