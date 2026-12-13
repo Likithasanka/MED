@@ -4,39 +4,569 @@
     ViewData["Title"] = "Edit Finding";
 }
 
-<h2>Edit Finding</h2>
+<div class="med-edit-page">
 
-<form asp-action="Edit" method="post">
-    @Html.AntiForgeryToken()
+    <!-- BACK NAVIGATION -->
 
-    <input type="hidden" name="id" value="@Model.Id" />
+    <a asp-controller="Findings"
+       asp-action="Details"
+       asp-route-id="@Model.Id"
+       class="med-edit-back">
 
-    <label>Title</label>
-    <input name="title"
-           value="@Model.Title"
-           maxlength="120"
-           required
-           class="form-control mb-2" />
+        &larr; Back to Finding Details
 
-    <label>Summary</label>
-    <textarea name="summary"
-              maxlength="3000"
-              class="form-control mb-2">@Model.Summary</textarea>
+    </a>
 
-    <button class="btn btn-primary">
-        Save Changes
-    </button>
-</form>
+    <!-- PAGE HEADING -->
 
-<form asp-action="Delete"
-      method="post"
-      onsubmit="return confirm('Delete this finding and its shares?')">
+    <div class="med-edit-heading">
 
-    @Html.AntiForgeryToken()
+        <span class="med-edit-label">
+            FINDING MANAGEMENT
+        </span>
 
-    <input type="hidden" name="id" value="@Model.Id" />
+        <h1>Edit Finding</h1>
 
-    <button class="btn btn-danger mt-3">
-        Delete Finding
-    </button>
-</form>
+        <p>
+            Update your saved finding and manage
+            its information.
+        </p>
+
+    </div>
+
+    <!-- EDIT FINDING PANEL -->
+
+    <section class="med-edit-panel">
+
+        <div class="med-edit-panel-heading">
+
+            <div class="med-edit-icon">
+
+                <svg width="26"
+                     height="26"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M12 3H5v18h14v-9" />
+
+                    <path d="m14 5 5 5M11 13l1-4 7-7 4 4-7 7z" />
+
+                </svg>
+
+            </div>
+
+            <div>
+
+                <h2>Finding Information</h2>
+
+                <p>
+                    Update the title and summary
+                    of your finding.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- FINDING METADATA -->
+
+        <div class="med-edit-metadata">
+
+            <div class="med-edit-meta-item">
+
+                <span>Finding ID</span>
+
+                <strong>#@Model.Id</strong>
+
+            </div>
+
+            <div class="med-edit-meta-item">
+
+                <span>Last Updated</span>
+
+                <strong>
+                    @Model.UpdatedAt.ToLocalTime()
+                    .ToString("dd MMM yyyy, hh:mm tt")
+                </strong>
+
+            </div>
+
+        </div>
+
+        <!-- EDIT FORM -->
+
+        <form asp-controller="Management"
+              asp-action="Edit"
+              method="post"
+              id="editFindingForm">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden"
+                   name="id"
+                   value="@Model.Id" />
+
+            <!-- TITLE -->
+
+            <div class="med-edit-field">
+
+                <label for="findingTitle">
+
+                    Finding Title
+
+                    <span class="med-edit-required">*</span>
+
+                </label>
+
+                <input type="text"
+                       id="findingTitle"
+                       name="title"
+                       value="@Model.Title"
+                       maxlength="120"
+                       required
+                       class="form-control"
+                       placeholder="Enter finding title"
+                       aria-describedby="titleCounter" />
+
+                <div class="med-edit-field-footer">
+
+                    <span>
+                        Enter a clear and descriptive title.
+                    </span>
+
+                    <span id="titleCounter"
+                          class="med-edit-counter">
+
+                        @(Model.Title?.Length ?? 0) / 120
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- SUMMARY -->
+
+            <div class="med-edit-field">
+
+                <label for="findingSummary">
+                    Finding Summary
+                </label>
+
+                <textarea id="findingSummary"
+                          name="summary"
+                          maxlength="3000"
+                          rows="7"
+                          class="form-control"
+                          placeholder="Enter finding summary"
+                          aria-describedby="summaryCounter">@Model.Summary</textarea>
+
+                <div class="med-edit-field-footer">
+
+                    <span>
+                        Include relevant information and observations.
+                    </span>
+
+                    <span id="summaryCounter"
+                          class="med-edit-counter">
+
+                        @(Model.Summary?.Length ?? 0) / 3000
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- INFORMATION MESSAGE -->
+
+            <div class="med-edit-info">
+
+                <svg width="20"
+                     height="20"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round">
+
+                    <circle cx="12" cy="12" r="9" />
+
+                    <path d="M12 11v5M12 7h.01" />
+
+                </svg>
+
+                <span>
+                    Saving changes updates the existing finding.
+                    Associated notices, comments and customer
+                    shares will be preserved.
+                </span>
+
+            </div>
+
+            <!-- FORM ACTIONS -->
+
+            <div class="med-edit-actions">
+
+                <a asp-controller="Findings"
+                   asp-action="Details"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-outline-primary">
+
+                    Cancel
+
+                </a>
+
+                <button type="submit"
+                        class="btn med-edit-save">
+
+                    <svg width="18"
+                         height="18"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="M4 3h13l4 4v14H3V3z" />
+
+                        <path d="M7 3v7h10V3M7 21v-7h10v7" />
+
+                    </svg>
+
+                    Save Changes
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- DELETE FINDING SECTION -->
+
+    <section class="med-edit-danger">
+
+        <div class="med-edit-danger-heading">
+
+            <div class="med-edit-danger-icon">
+
+                <svg width="25"
+                     height="25"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M12 3 2 21h20z" />
+
+                    <path d="M12 9v5M12 17h.01" />
+
+                </svg>
+
+            </div>
+
+            <div>
+
+                <h2>Danger Zone</h2>
+
+                <p>
+                    Permanently remove this finding.
+                </p>
+
+            </div>
+
+        </div>
+
+        <p class="med-edit-danger-description">
+
+            Deleting this finding will permanently remove
+            the finding, its customer shares and associated
+            customer feedback. This action cannot be undone.
+
+        </p>
+
+        <div class="med-edit-preserved">
+
+            Original safety notices, risk review groups
+            and employee notice comments will be preserved.
+
+        </div>
+
+        <!-- DELETE FORM -->
+
+        <form asp-controller="Management"
+              asp-action="Delete"
+              method="post"
+              id="deleteFindingForm">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden"
+                   name="id"
+                   value="@Model.Id" />
+
+            <div class="med-edit-delete-actions">
+
+                <button type="submit"
+                        class="btn med-edit-delete">
+
+                    <svg width="18"
+                         height="18"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="M3 6h18M9 6V3h6v3" />
+
+                        <path d="M5 6l1 15h12l1-15M10 10v7M14 10v7" />
+
+                    </svg>
+
+                    Delete Finding
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- DELETE CONFIRMATION DIALOG -->
+
+    <dialog id="deleteFindingDialog"
+            class="med-delete-dialog"
+            aria-labelledby="deleteDialogTitle"
+            aria-describedby="deleteDialogDescription">
+
+        <div class="med-delete-dialog-content">
+
+            <div class="med-delete-dialog-icon">
+
+                <svg width="30"
+                     height="30"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M12 3 2 21h20z" />
+
+                    <path d="M12 9v5M12 17h.01" />
+
+                </svg>
+
+            </div>
+
+            <h2 id="deleteDialogTitle">
+                Delete this finding?
+            </h2>
+
+            <p id="deleteDialogDescription">
+
+                You are about to permanently delete
+                the following finding:
+
+            </p>
+
+            <div class="med-delete-finding-name">
+
+                @Model.Title
+
+            </div>
+
+            <p>
+                The following information will be removed:
+            </p>
+
+            <ul class="med-delete-list">
+
+                <li>Saved finding</li>
+
+                <li>Associated customer shares</li>
+
+                <li>Associated customer feedback</li>
+
+            </ul>
+
+            <p class="med-delete-warning">
+
+                This action cannot be undone.
+
+            </p>
+
+            <div class="med-delete-dialog-actions">
+
+                <button type="button"
+                        id="cancelDeleteButton"
+                        class="btn btn-outline-secondary"
+                        autofocus>
+
+                    Cancel
+
+                </button>
+
+                <button type="button"
+                        id="confirmDeleteButton"
+                        class="btn med-edit-delete">
+
+                    Yes, Delete Finding
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // Character counters
+
+            const titleInput =
+                document.getElementById("findingTitle");
+
+            const summaryInput =
+                document.getElementById("findingSummary");
+
+            const titleCounter =
+                document.getElementById("titleCounter");
+
+            const summaryCounter =
+                document.getElementById("summaryCounter");
+
+            function updateCounter(input, counter, maximum) {
+
+                const length = input.value.length;
+
+                counter.textContent =
+                    length + " / " + maximum;
+
+                counter.classList.toggle(
+                    "med-edit-counter-limit",
+                    length >= maximum
+                );
+            }
+
+            function validateTitle() {
+
+                titleInput.setCustomValidity(
+                    titleInput.value.trim().length === 0
+                        ? "Please enter a finding title."
+                        : ""
+                );
+            }
+
+            titleInput.addEventListener("input", function () {
+
+                updateCounter(
+                    titleInput,
+                    titleCounter,
+                    120
+                );
+
+                validateTitle();
+            });
+
+            summaryInput.addEventListener("input", function () {
+
+                updateCounter(
+                    summaryInput,
+                    summaryCounter,
+                    3000
+                );
+            });
+
+            updateCounter(titleInput, titleCounter, 120);
+
+            updateCounter(summaryInput, summaryCounter, 3000);
+
+            validateTitle();
+
+            // Delete confirmation
+
+            const deleteForm =
+                document.getElementById("deleteFindingForm");
+
+            const deleteDialog =
+                document.getElementById("deleteFindingDialog");
+
+            const cancelButton =
+                document.getElementById("cancelDeleteButton");
+
+            const confirmButton =
+                document.getElementById("confirmDeleteButton");
+
+            let deletionConfirmed = false;
+
+            deleteForm.addEventListener("submit", function (event) {
+
+                if (deletionConfirmed) {
+                    return;
+                }
+
+                event.preventDefault();
+
+                if (typeof deleteDialog.showModal === "function") {
+
+                    deleteDialog.showModal();
+
+                } else {
+
+                    const confirmed = window.confirm(
+                        "Permanently delete this finding, its customer shares and customer feedback?"
+                    );
+
+                    if (confirmed) {
+
+                        deletionConfirmed = true;
+
+                        deleteForm.requestSubmit();
+                    }
+                }
+            });
+
+            cancelButton.addEventListener("click", function () {
+
+                deleteDialog.close();
+            });
+
+            confirmButton.addEventListener("click", function () {
+
+                deletionConfirmed = true;
+
+                confirmButton.disabled = true;
+
+                confirmButton.textContent = "Deleting...";
+
+                deleteDialog.close();
+
+                deleteForm.requestSubmit();
+            });
+
+        });
+
+    </script>
+
+}

@@ -6180,3 +6180,1149 @@ body.med-layout {
         padding: 13px;
     }
 }
+
+
+
+.med-edit-page {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 12px 0 40px;
+}
+
+/* Back Navigation */
+
+.med-edit-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    color: #08788e;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+    .med-edit-back:hover {
+        color: #123b5d;
+        text-decoration: underline;
+    }
+
+/* Page Heading */
+
+.med-edit-heading {
+    margin-bottom: 28px;
+}
+
+.med-edit-label {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #08788e;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.med-edit-heading h1 {
+    margin: 0 0 10px;
+    color: #123b5d;
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.med-edit-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Edit Panel */
+
+.med-edit-panel {
+    padding: 30px;
+    margin-bottom: 28px;
+    background-color: #ffffff;
+    border: 1px solid #dce4ec;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(18, 59, 93, 0.04);
+}
+
+.med-edit-panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.med-edit-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    color: #08788e;
+    background-color: #e0f2f5;
+    border-radius: 12px;
+}
+
+.med-edit-panel-heading h2 {
+    margin: 0 0 6px;
+    color: #123b5d;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.med-edit-panel-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Finding Metadata */
+
+.med-edit-metadata {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.med-edit-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 17px 20px;
+    background-color: #f2f6fa;
+    border-radius: 9px;
+}
+
+    .med-edit-meta-item span {
+        color: #64748b;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .med-edit-meta-item strong {
+        color: #123b5d;
+        font-size: 15px;
+        overflow-wrap: anywhere;
+    }
+
+/* Form Fields */
+
+.med-edit-field {
+    margin-bottom: 24px;
+}
+
+    .med-edit-field label {
+        display: block;
+        margin-bottom: 10px;
+        color: #123b5d;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+.med-edit-required {
+    color: #b91c1c;
+    margin-left: 3px;
+}
+
+.med-edit-field .form-control {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 15px;
+    color: #334155;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.med-edit-field textarea.form-control {
+    min-height: 180px;
+    resize: vertical;
+}
+
+.med-edit-field .form-control:focus {
+    border-color: #08788e;
+    box-shadow: 0 0 0 3px rgba(8, 120, 142, 0.12);
+}
+
+.med-edit-field-footer {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.med-edit-counter {
+    flex-shrink: 0;
+    font-weight: 600;
+}
+
+.med-edit-counter-limit {
+    color: #b91c1c;
+}
+
+/* Information Panel */
+
+.med-edit-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    margin-bottom: 24px;
+    color: #475569;
+    background-color: #f2f6fa;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+    .med-edit-info svg {
+        flex-shrink: 0;
+        margin-top: 2px;
+        color: #08788e;
+    }
+
+/* Save and Cancel Actions */
+
+.med-edit-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid #dce4ec;
+}
+
+    .med-edit-actions .btn,
+    .med-edit-delete-actions .btn,
+    .med-delete-dialog-actions .btn {
+        padding: 11px 22px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+.med-edit-save {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    color: #ffffff;
+    background-color: #08788e;
+    border: 1px solid #08788e;
+}
+
+    .med-edit-save:hover,
+    .med-edit-save:focus-visible {
+        color: #ffffff;
+        background-color: #066477;
+        border-color: #066477;
+    }
+
+/* Danger Zone */
+
+.med-edit-danger {
+    padding: 28px 30px;
+    background-color: #ffffff;
+    border: 1px solid #fecaca;
+    border-radius: 14px;
+}
+
+.med-edit-danger-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.med-edit-danger-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    color: #b91c1c;
+    background-color: #fee2e2;
+    border-radius: 10px;
+}
+
+.med-edit-danger-heading h2 {
+    margin: 0 0 5px;
+    color: #b91c1c;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.med-edit-danger-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.med-edit-danger-description {
+    margin-bottom: 16px;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.med-edit-preserved {
+    padding: 13px 15px;
+    margin-bottom: 20px;
+    color: #475569;
+    background-color: #f2f6fa;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.med-edit-delete-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.med-edit-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    color: #ffffff;
+    background-color: #b91c1c;
+    border: 1px solid #b91c1c;
+}
+
+    .med-edit-delete:hover,
+    .med-edit-delete:focus-visible {
+        color: #ffffff;
+        background-color: #991b1b;
+        border-color: #991b1b;
+    }
+
+    .med-edit-delete:disabled {
+        color: #ffffff;
+        background-color: #b91c1c;
+        border-color: #b91c1c;
+        opacity: 0.65;
+    }
+
+/* Delete Confirmation Dialog */
+
+.med-delete-dialog {
+    width: min(500px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    padding: 0;
+    margin: auto;
+    color: #334155;
+    background-color: #ffffff;
+    border: 1px solid #dce4ec;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.2);
+    overflow-y: auto;
+}
+
+    .med-delete-dialog::backdrop {
+        background-color: rgba(15, 23, 42, 0.6);
+    }
+
+.med-delete-dialog-content {
+    padding: 30px;
+}
+
+.med-delete-dialog-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    margin-bottom: 20px;
+    color: #b91c1c;
+    background-color: #fee2e2;
+    border-radius: 14px;
+}
+
+.med-delete-dialog h2 {
+    margin: 0 0 12px;
+    color: #123b5d;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.med-delete-dialog p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.med-delete-finding-name {
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    color: #123b5d;
+    background-color: #f2f6fa;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.med-delete-list {
+    padding-left: 22px;
+    margin-bottom: 20px;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.med-delete-dialog .med-delete-warning {
+    color: #b91c1c;
+    font-weight: 600;
+}
+
+.med-delete-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 20px;
+    margin-top: 20px;
+    border-top: 1px solid #dce4ec;
+}
+
+/* Tablet Responsive Design */
+
+@media (max-width: 991.98px) {
+
+    .med-edit-panel,
+    .med-edit-danger {
+        padding: 24px;
+    }
+
+    .med-edit-heading h1 {
+        font-size: 30px;
+    }
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 575.98px) {
+
+    .med-edit-page {
+        padding-bottom: 25px;
+    }
+
+    .med-edit-heading h1 {
+        font-size: 26px;
+    }
+
+    .med-edit-panel,
+    .med-edit-danger {
+        padding: 18px;
+    }
+
+    .med-edit-panel-heading h2 {
+        font-size: 19px;
+    }
+
+    .med-edit-icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .med-edit-metadata {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .med-edit-field-footer {
+        flex-wrap: wrap;
+    }
+
+    .med-edit-actions,
+    .med-edit-delete-actions,
+    .med-delete-dialog-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+        .med-edit-actions .btn,
+        .med-edit-delete-actions .btn,
+        .med-delete-dialog-actions .btn {
+            width: 100%;
+        }
+
+    .med-delete-dialog-content {
+        padding: 22px;
+    }
+
+    .med-delete-dialog h2 {
+        font-size: 21px;
+    }
+}
+.med-privacy-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 12px 0 40px;
+}
+
+/* Privacy Hero */
+
+.med-privacy-hero {
+    position: relative;
+    padding: 42px;
+    margin-bottom: 28px;
+    color: #ffffff;
+    background: linear-gradient( 125deg, #123b5d 0%, #08788e 100% );
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.med-privacy-hero-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin-bottom: 22px;
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 14px;
+}
+
+.med-privacy-label {
+    display: block;
+    margin-bottom: 12px;
+    color: #b8e9ef;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.med-privacy-hero h1 {
+    margin: 0 0 15px;
+    color: #ffffff;
+    font-size: 40px;
+    font-weight: 700;
+}
+
+.med-privacy-hero p {
+    max-width: 680px;
+    margin-bottom: 24px;
+    color: #e2f1f5;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.med-privacy-platform {
+    display: inline-block;
+    padding: 10px 15px;
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+/* Privacy Overview */
+
+.med-privacy-overview {
+    padding: 30px;
+    margin-bottom: 28px;
+    background-color: #ffffff;
+    border: 1px solid #dce4ec;
+    border-radius: 14px;
+}
+
+    .med-privacy-overview h2 {
+        margin: 0 0 10px;
+        color: #123b5d;
+        font-size: 24px;
+        font-weight: 700;
+    }
+
+    .med-privacy-overview > p {
+        margin-bottom: 24px;
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+.med-privacy-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.med-privacy-overview-item {
+    padding: 24px 18px;
+    text-align: center;
+    background-color: #f2f6fa;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+    .med-privacy-overview-item svg {
+        margin-bottom: 15px;
+        color: #08788e;
+    }
+
+    .med-privacy-overview-item h3 {
+        margin-bottom: 10px;
+        color: #123b5d;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .med-privacy-overview-item p {
+        margin: 0;
+        color: #64748b;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+/* Privacy Policy Sections */
+
+.med-privacy-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.med-privacy-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 28px;
+    background-color: #ffffff;
+    border: 1px solid #dce4ec;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(18, 59, 93, 0.03);
+}
+
+.med-privacy-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    color: #08788e;
+    background-color: #e0f2f5;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.med-privacy-content {
+    flex: 1;
+    min-width: 0;
+}
+
+    .med-privacy-content h2 {
+        margin: 2px 0 14px;
+        color: #123b5d;
+        font-size: 21px;
+        font-weight: 700;
+        line-height: 1.4;
+    }
+
+    .med-privacy-content p {
+        margin-bottom: 14px;
+        color: #475569;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+        .med-privacy-content p:last-child {
+            margin-bottom: 0;
+        }
+
+    .med-privacy-content ul {
+        padding-left: 22px;
+        margin: 0;
+        color: #475569;
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .med-privacy-content li {
+        margin-bottom: 5px;
+    }
+
+        .med-privacy-content li:last-child {
+            margin-bottom: 0;
+        }
+
+        .med-privacy-content li::marker {
+            color: #08788e;
+        }
+
+/* User Role Information */
+
+.med-privacy-role-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.med-privacy-role {
+    padding: 20px;
+    background-color: #f2f6fa;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+    .med-privacy-role h3 {
+        margin-bottom: 14px;
+        color: #123b5d;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .med-privacy-role ul {
+        font-size: 13px;
+    }
+
+/* Security Note */
+
+.med-privacy-note {
+    padding: 16px 18px;
+    margin-top: 20px;
+    color: #475569;
+    background-color: #f2f6fa;
+    border-left: 4px solid #08788e;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Academic Project Disclaimer */
+
+.med-privacy-disclaimer {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 28px;
+    margin-bottom: 30px;
+    background-color: #e0f2f5;
+    border: 1px solid #c5e6eb;
+    border-radius: 14px;
+}
+
+.med-privacy-disclaimer-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    color: #08788e;
+    background-color: #ffffff;
+    border-radius: 12px;
+}
+
+.med-privacy-disclaimer h2 {
+    margin: 0 0 14px;
+    color: #123b5d;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.med-privacy-disclaimer p {
+    margin-bottom: 12px;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+    .med-privacy-disclaimer p:last-child {
+        margin-bottom: 0;
+    }
+
+/* Navigation Buttons */
+
+.med-privacy-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 6px 0;
+}
+
+.med-privacy-primary,
+.med-privacy-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.med-privacy-primary {
+    color: #ffffff;
+    background-color: #08788e;
+    border: 1px solid #08788e;
+}
+
+    .med-privacy-primary:hover,
+    .med-privacy-primary:focus-visible {
+        color: #ffffff;
+        background-color: #066477;
+        border-color: #066477;
+    }
+
+.med-privacy-secondary {
+    color: #123b5d;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+}
+
+    .med-privacy-secondary:hover,
+    .med-privacy-secondary:focus-visible {
+        color: #08788e;
+        background-color: #e0f2f5;
+        border-color: #08788e;
+    }
+
+/* Tablet Responsive Design */
+
+@media (max-width: 991.98px) {
+
+    .med-privacy-hero {
+        padding: 32px;
+    }
+
+        .med-privacy-hero h1 {
+            font-size: 34px;
+        }
+
+    .med-privacy-overview,
+    .med-privacy-card,
+    .med-privacy-disclaimer {
+        padding: 24px;
+    }
+
+    .med-privacy-overview-grid {
+        gap: 12px;
+    }
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 575.98px) {
+
+    .med-privacy-page {
+        padding-bottom: 25px;
+    }
+
+    .med-privacy-hero {
+        padding: 24px;
+    }
+
+        .med-privacy-hero h1 {
+            font-size: 28px;
+        }
+
+        .med-privacy-hero p {
+            font-size: 14px;
+        }
+
+    .med-privacy-overview,
+    .med-privacy-card,
+    .med-privacy-disclaimer {
+        padding: 18px;
+    }
+
+    .med-privacy-overview-grid,
+    .med-privacy-role-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .med-privacy-card,
+    .med-privacy-disclaimer {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+        .med-privacy-content h2,
+        .med-privacy-disclaimer h2 {
+            font-size: 19px;
+        }
+
+    .med-privacy-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+        .med-privacy-actions .btn {
+            width: 100%;
+        }
+}
+.med-error-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 65vh;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 35px 0 50px;
+}
+
+/* Error Panel */
+
+.med-error-panel {
+    width: 100%;
+    max-width: 760px;
+    padding: 45px;
+    text-align: center;
+    background-color: #ffffff;
+    border: 1px solid #dce4ec;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(18, 59, 93, 0.06);
+}
+
+/* Error Icon */
+
+.med-error-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 24px;
+    color: #08788e;
+    background-color: #e0f2f5;
+    border: 1px solid #c5e6eb;
+    border-radius: 50%;
+}
+
+/* Error Heading */
+
+.med-error-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #08788e;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.med-error-panel h1 {
+    margin: 0 0 16px;
+    color: #123b5d;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.med-error-description {
+    max-width: 540px;
+    margin: 0 auto 12px;
+    color: #475569;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.med-error-message {
+    max-width: 520px;
+    margin: 0 auto 26px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Request Reference */
+
+.med-error-reference {
+    padding: 20px;
+    margin-bottom: 28px;
+    background-color: #f2f6fa;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+    .med-error-reference span {
+        display: block;
+        margin-bottom: 10px;
+        color: #64748b;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .med-error-reference code {
+        display: block;
+        color: #123b5d;
+        font-size: 13px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+        white-space: normal;
+    }
+
+    .med-error-reference p {
+        margin: 10px 0 0;
+        color: #64748b;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+/* Navigation Actions */
+
+.med-error-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 30px;
+}
+
+.med-error-primary,
+.med-error-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.med-error-primary {
+    color: #ffffff;
+    background-color: #08788e;
+    border: 1px solid #08788e;
+}
+
+    .med-error-primary:hover,
+    .med-error-primary:focus-visible {
+        color: #ffffff;
+        background-color: #066477;
+        border-color: #066477;
+    }
+
+.med-error-secondary {
+    color: #123b5d;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+}
+
+    .med-error-secondary:hover,
+    .med-error-secondary:focus-visible {
+        color: #08788e;
+        background-color: #e0f2f5;
+        border-color: #08788e;
+    }
+
+/* Helpful Information */
+
+.med-error-help {
+    padding: 20px;
+    margin-bottom: 25px;
+    text-align: left;
+    background-color: #f2f6fa;
+    border-left: 4px solid #08788e;
+    border-radius: 8px;
+}
+
+    .med-error-help h2 {
+        margin: 0 0 10px;
+        color: #123b5d;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .med-error-help p {
+        margin: 0;
+        color: #64748b;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+/* Platform Footer */
+
+.med-error-footer {
+    padding-top: 22px;
+    color: #64748b;
+    border-top: 1px solid #dce4ec;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Tablet Responsive Design */
+
+@media (max-width: 991.98px) {
+
+    .med-error-panel {
+        padding: 35px;
+    }
+
+        .med-error-panel h1 {
+            font-size: 30px;
+        }
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 575.98px) {
+
+    .med-error-page {
+        min-height: auto;
+        padding: 20px 0 30px;
+    }
+
+    .med-error-panel {
+        padding: 24px 18px;
+        border-radius: 12px;
+    }
+
+    .med-error-icon {
+        width: 70px;
+        height: 70px;
+    }
+
+        .med-error-icon svg {
+            width: 34px;
+            height: 34px;
+        }
+
+    .med-error-panel h1 {
+        font-size: 26px;
+    }
+
+    .med-error-description {
+        font-size: 14px;
+    }
+
+    .med-error-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+        .med-error-actions .btn {
+            width: 100%;
+        }
+
+    .med-error-reference,
+    .med-error-help {
+        padding: 15px;
+    }
+}
