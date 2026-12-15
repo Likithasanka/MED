@@ -1,143 +1,254 @@
-﻿using System.Text.Json;
+﻿using MED.Data;
 using MED.Models;
-using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace MED.Services;
 
-// Small JSON-backed store for university demonstration;
-// replace with EF Core for deployment.
-
 public class MedStore
 {
-    private readonly string path;
+    private readonly IDbContextFactory<MedDbContext> factory;
 
     private readonly object gate = new();
 
-    private MedDatabase data;
-
-    public MedStore(IWebHostEnvironment env)
+    public MedStore(
+        IDbContextFactory<MedDbContext> factory)
     {
-        path = Path.Combine(
-            env.ContentRootPath,
-            "App_Data",
-            "med-data.json"
-        );
-
-        Directory.CreateDirectory(
-            Path.GetDirectoryName(path)!
-        );
-
-        data = File.Exists(path)
-            ? JsonSerializer.Deserialize<MedDatabase>(
-                File.ReadAllText(path)
-              ) ?? new()
-            : new();
-
-        if (data.Users.Count == 0)
-        {
-            var h = new PasswordHasher<MedUser>();
-
-            foreach (var u in new[]
-            {
-                new MedUser
-                {
-                    Id = 1,
-                    Name = "Demo Employee",
-                    Email = "employee@med.local",
-                    Role = "Employee"
-                },
-
-                new MedUser
-                {
-                    Id = 2,
-                    Name = "Demo Customer",
-                    Email = "customer@med.local",
-                    Role = "Customer"
-                }
-            })
-            {
-                u.PasswordHash = h.HashPassword(
-                    u,
-                    "Demo123!"
-                );
-
-                data.Users.Add(u);
-            }
-        }
-
-        if (data.Notices.Count == 0)
-        {
-            data.Notices.AddRange(new[]
-            {
-                new Notice
-                {
-                    Id = 1,
-                    Title = "Sample infusion pump safety alert",
-                    Device = "Infusion Pump",
-                    Type = "Safety",
-                    Description = "Example notice for university testing only; not a real recall.",
-                    Date = new DateTime(2026, 9, 12)
-                },
-
-                new Notice
-                {
-                    Id = 2,
-                    Title = "Sample monitor recall notice",
-                    Device = "Patient Monitor",
-                    Type = "Recall",
-                    Description = "Example notice for university testing only; not a real recall.",
-                    Date = new DateTime(2026, 10, 4)
-                },
-
-                new Notice
-                {
-                    Id = 3,
-                    Title = "Sample syringe device alert",
-                    Device = "Syringe Device",
-                    Type = "Safety",
-                    Description = "Example notice for university testing only; not a real recall.",
-                    Date = new DateTime(2026, 10, 22)
-                }
-            });
-        }
-
-        Save();
+        this.factory = factory;
     }
 
-    private void Save()
+    // Load records from SQLite.
+    private static MedDatabase Load(MedDbContext db)
     {
-        File.WriteAllText(
-            path,
-            JsonSerializer.Serialize(
-                data,
-                new JsonSerializerOptions
-                {
-                    WriteIndented = true
-                }
-            )
-        );
+        var data = new MedDatabase
+        {
+            Users = db.Users.ToList(),
+
+            Notices = db.Notices.ToList(),
+
+            Reviews = db.Reviews.ToList(),
+
+            NoticeComments = db.NoticeComments.ToList(),
+
+            Findings = db.Findings.ToList(),
+
+            Shares = db.FindingShares.ToList(),
+
+            CustomerComments = db.CustomerComments.ToList()
+        };
+
+        // Restore selected notice IDs from the join table.
+        var reviewNotices = db.ReviewNotices
+            .ToList()
+            .ToLookup(x => x.ReviewId);
+
+        foreach (var review in data.Reviews)
+        {
+            review.NoticeIds = reviewNotices[review.Id]
+                .Select(x => x.NoticeId)
+                .ToList();
+        }
+
+        return data;
     }
 
+    // Read database records.
     public T Read<T>(Func<MedDatabase, T> action)
     {
         lock (gate)
         {
-            return action(data);
-        }
-    }
+            using var db = factory.CreateDbContext();
 
-    public T Change<T>(Func<MedDatabase, T> action)
-    {
-        lock (gate)
-        {
+            using var transaction =
+                db.Database.BeginTransaction();
+
+            var data = Load(db);
+
             var result = action(data);
 
-            Save();
+            transaction.Commit();
 
             return result;
         }
     }
 
+    // Insert, update and delete database records.
+    public T Change<T>(Func<MedDatabase, T> action)
+    {
+        lock (gate)
+        {
+            using var db = factory.CreateDbContext();
+
+            using var transaction =
+                db.Database.BeginTransaction();
+
+            var data = Load(db);
+
+            // Preserve the original records for comparison.
+            var originalUsers = data.Users.ToList();
+
+            var originalNotices = data.Notices.ToList();
+
+            var originalReviews = data.Reviews.ToList();
+
+            var originalNoticeComments =
+                data.NoticeComments.ToList();
+
+            var originalFindings =
+                data.Findings.ToList();
+
+            var originalShares =
+                data.Shares.ToList();
+
+            var originalCustomerComments =
+                data.CustomerComments.ToList();
+
+            var result = action(data);
+
+            // Synchronize database entities.
+            Sync(
+                db,
+                originalUsers,
+                data.Users,
+                x => x.Id);
+
+            Sync(
+                db,
+                originalNotices,
+                data.Notices,
+                x => x.Id);
+
+            Sync(
+                db,
+                originalReviews,
+                data.Reviews,
+                x => x.Id);
+
+            Sync(
+                db,
+                originalNoticeComments,
+                data.NoticeComments,
+                x => x.Id);
+
+            Sync(
+                db,
+                originalFindings,
+                data.Findings,
+                x => x.Id);
+
+            Sync(
+                db,
+                originalShares,
+                data.Shares,
+                x => x.Id);
+
+            Sync(
+                db,
+                originalCustomerComments,
+                data.CustomerComments,
+                x => x.Id);
+
+            // Synchronize selected notices.
+            SyncReviewNotices(db, data.Reviews);
+
+            db.SaveChanges();
+
+            transaction.Commit();
+
+            return result;
+        }
+    }
+
+    // Synchronize added, updated and removed records.
+    private static void Sync<TEntity>(
+        MedDbContext db,
+        List<TEntity> original,
+        List<TEntity> current,
+        Func<TEntity, int> getId)
+        where TEntity : class
+    {
+        var originalById =
+            original.ToDictionary(getId);
+
+        var currentById =
+            current.ToDictionary(getId);
+
+        // Remove deleted records.
+        foreach (var entity in original)
+        {
+            if (!currentById.ContainsKey(getId(entity)))
+            {
+                db.Set<TEntity>().Remove(entity);
+            }
+        }
+
+        // Insert new records and update existing records.
+        foreach (var entity in current)
+        {
+            var id = getId(entity);
+
+            if (!originalById.TryGetValue(
+                    id,
+                    out var existing))
+            {
+                db.Set<TEntity>().Add(entity);
+            }
+            else if (!ReferenceEquals(existing, entity))
+            {
+                db.Entry(existing)
+                    .CurrentValues
+                    .SetValues(entity);
+            }
+        }
+    }
+
+    // Synchronize ReviewNotices many-to-many relationships.
+    private static void SyncReviewNotices(
+        MedDbContext db,
+        List<Review> reviews)
+    {
+        var existingLinks = db.ReviewNotices
+            .ToList();
+
+        var existingKeys = existingLinks
+            .Select(x => (x.ReviewId, x.NoticeId))
+            .ToHashSet();
+
+        var desiredKeys = reviews
+            .SelectMany(review =>
+                review.NoticeIds.Select(noticeId =>
+                    (
+                        ReviewId: review.Id,
+                        NoticeId: noticeId
+                    )))
+            .ToHashSet();
+
+        // Remove links that are no longer selected.
+        foreach (var link in existingLinks)
+        {
+            if (!desiredKeys.Contains(
+                    (link.ReviewId, link.NoticeId)))
+            {
+                db.ReviewNotices.Remove(link);
+            }
+        }
+
+        // Insert newly selected notice links.
+        foreach (var key in desiredKeys)
+        {
+            if (!existingKeys.Contains(key))
+            {
+                db.ReviewNotices.Add(
+                    new ReviewNotice
+                    {
+                        ReviewId = key.ReviewId,
+
+                        NoticeId = key.NoticeId
+                    });
+            }
+        }
+    }
+
+    // Preserve existing controller ID generation.
     public static int Next<T>(
         IEnumerable<T> items,
         Func<T, int> id)
