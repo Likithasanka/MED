@@ -7,7 +7,26 @@
         .OrderBy(u => u.Name)
         .ToList();
 
-    var customerCount = customers.Count;
+    var sharedCustomerIds =
+        ViewBag.SharedCustomerIds as HashSet<int>
+        ?? new HashSet<int>();
+
+    var availableCustomers = customers
+        .Where(u => !sharedCustomerIds.Contains(u.Id))
+        .ToList();
+
+    var sharedCustomers = customers
+        .Where(u => sharedCustomerIds.Contains(u.Id))
+        .ToList();
+
+    int customerCount = customers.Count;
+
+    int availableCount = availableCustomers.Count;
+
+    int sharedCount = sharedCustomers.Count;
+
+    string findingTitle =
+        ViewBag.FindingTitle ?? "Saved Finding";
 }
 
 <div class="med-sharing-page">
@@ -40,6 +59,28 @@
 
     </div>
 
+    <!-- Success Message -->
+    @if (TempData["SharingSuccess"] is string successMessage)
+    {
+        <div class="alert alert-success"
+             role="status">
+
+            @successMessage
+
+        </div>
+    }
+
+    <!-- Error Message -->
+    @if (TempData["SharingError"] is string errorMessage)
+    {
+        <div class="alert alert-danger"
+             role="alert">
+
+            @errorMessage
+
+        </div>
+    }
+
     <!-- Overview Panel -->
 
     <section class="med-sharing-overview">
@@ -55,7 +96,9 @@
                  stroke-linejoin="round">
 
                 <circle cx="18" cy="5" r="3" />
+
                 <circle cx="6" cy="12" r="3" />
+
                 <circle cx="18" cy="19" r="3" />
 
                 <path d="M8.7 10.5l6.6-4
@@ -67,11 +110,12 @@
 
         <div class="med-sharing-overview-content">
 
-            <h2>Share with a Customer</h2>
+            <h2>@findingTitle</h2>
 
             <p>
-                Provide a customer with access to this
-                finding and its associated review information.
+                Provide selected customers with access to
+                this finding and its associated review
+                information.
             </p>
 
             <div class="med-sharing-meta">
@@ -81,10 +125,15 @@
                 </span>
 
                 <span>
-                    @customerCount
-                    @(customerCount == 1
-                        ? "available customer"
-                        : "available customers")
+                    @customerCount registered customers
+                </span>
+
+                <span>
+                    @sharedCount already shared
+                </span>
+
+                <span>
+                    @availableCount available
                 </span>
 
             </div>
@@ -135,7 +184,7 @@
 
             </div>
 
-            @if (customerCount > 0)
+            @if (availableCount > 0)
             {
                 <form asp-controller="Sharing"
                       asp-action="Share"
@@ -152,6 +201,7 @@
                         <label for="customerId">
 
                             Customer
+
                             <span class="med-sharing-required">
                                 *
                             </span>
@@ -163,24 +213,41 @@
                                 class="form-select"
                                 required>
 
-                            <option value="" selected disabled>
+                            <option value=""
+                                    selected
+                                    disabled>
+
                                 Select a customer
+
                             </option>
 
                             @foreach (var u in customers)
                             {
-                                <option value="@u.Id">
+                                if (sharedCustomerIds.Contains(u.Id))
+                                {
+                                    <option value="@u.Id"
+                                            disabled>
 
-                                    @u.Name (@u.Email)
+                                        @u.Name (@u.Email)
+                                        - Already shared
 
-                                </option>
+                                    </option>
+                                }
+                                else
+                                {
+                                    <option value="@u.Id">
+
+                                        @u.Name (@u.Email)
+
+                                    </option>
+                                }
                             }
 
                         </select>
 
                         <small>
-                            Select a registered customer
-                            from the available accounts.
+                            Previously shared customers
+                            cannot be selected again.
                         </small>
 
                     </div>
@@ -194,16 +261,19 @@
                              stroke-width="1.7"
                              stroke-linecap="round">
 
-                            <circle cx="12" cy="12" r="9" />
+                            <circle cx="12"
+                                    cy="12"
+                                    r="9" />
 
                             <path d="M12 11v5M12 7h.01" />
 
                         </svg>
 
                         <p>
-                            The selected customer will be able
-                            to view this finding and submit
-                            feedback through their dashboard.
+                            The selected customer will be
+                            able to view this finding and
+                            submit feedback through their
+                            dashboard.
                         </p>
 
                     </div>
@@ -247,12 +317,25 @@
             {
                 <div class="med-sharing-empty">
 
-                    <h3>No customers available</h3>
+                    @if (customerCount == 0)
+                    {
+                        <h3>No customers available</h3>
 
-                    <p>
-                        There are currently no registered
-                        customer accounts available for sharing.
-                    </p>
+                        <p>
+                            There are currently no registered
+                            customer accounts.
+                        </p>
+                    }
+                    else
+                    {
+                        <h3>All customers already shared</h3>
+
+                        <p>
+                            This finding has already been
+                            shared with all registered
+                            customers.
+                        </p>
+                    }
 
                     <a asp-controller="Findings"
                        asp-action="Details"
@@ -309,11 +392,17 @@
                 <h3>Customers can:</h3>
 
                 <ul>
+
                     <li>View the shared finding.</li>
+
                     <li>Read associated safety notices.</li>
+
                     <li>Review finding summaries.</li>
+
                     <li>Read relevant employee comments.</li>
+
                     <li>Submit customer feedback.</li>
+
                 </ul>
 
             </div>
@@ -323,9 +412,9 @@
                 <h3>Controlled Sharing</h3>
 
                 <p>
-                    Findings are shared with selected customer
-                    accounts. Duplicate sharing records are
-                    prevented by the system.
+                    Findings are shared only with selected
+                    customer accounts. Duplicate sharing
+                    records are prevented by the system.
                 </p>
 
             </div>
@@ -334,9 +423,111 @@
 
     </div>
 
+    <!-- Shared Customers -->
+
+    <section class="med-sharing-panel mt-4">
+
+        <div class="med-sharing-panel-heading">
+
+            <div class="med-sharing-small-icon">
+
+                <svg width="23" height="23"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <circle cx="12" cy="12" r="9" />
+
+                    <path d="m8 12 3 3 5-6" />
+
+                </svg>
+
+            </div>
+
+            <div>
+
+                <h2>Shared Customers</h2>
+
+                <p>
+                    Customers who currently have access
+                    to this finding.
+                </p>
+
+            </div>
+
+        </div>
+
+        @if (sharedCount == 0)
+        {
+            <div class="med-sharing-empty">
+
+                <h3>Not shared yet</h3>
+
+                <p>
+                    This finding has not been shared
+                    with any customers.
+                </p>
+
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+
+                <table class="table align-middle">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Customer Name</th>
+
+                            <th>Email Address</th>
+
+                            <th>Sharing Status</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var customer in sharedCustomers)
+                        {
+                            <tr>
+
+                                <td>@customer.Name</td>
+
+                                <td>@customer.Email</td>
+
+                                <td>
+
+                                    <span class="badge bg-success">
+
+                                        Shared
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+
+    </section>
+
     <!-- Information Panel -->
 
-    <div class="med-sharing-information">
+    <div class="med-sharing-information mt-4">
 
         <div class="med-sharing-small-icon">
 

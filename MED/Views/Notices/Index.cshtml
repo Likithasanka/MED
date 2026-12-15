@@ -1,4 +1,5 @@
-﻿@model List<Notice>
+﻿
+@model List<Notice>
 
 @{
     ViewData["Title"] = "Search Notices";
@@ -6,11 +7,21 @@
     var devices = ViewBag.Devices as List<string>
         ?? new List<string>();
 
+    var manufacturers = ViewBag.Manufacturers as List<string>
+        ?? new List<string>();
+
     string selectedDevice = ViewBag.Device ?? "";
     string selectedSort = ViewBag.SortOrder ?? "newest";
     string startDate = ViewBag.StartDate ?? "";
     string endDate = ViewBag.EndDate ?? "";
     string searchError = ViewBag.SearchError ?? "";
+    string manufacturer = ViewBag.Manufacturer ?? "";
+
+    int? recallClass = ViewBag.RecallClass;
+
+    int page = ViewBag.Page ?? 1;
+    int totalPages = ViewBag.TotalPages ?? 1;
+    int totalCount = ViewBag.TotalCount ?? 0;
 
     var activeFilters = 0;
 
@@ -35,6 +46,16 @@
     }
 
     if (!string.IsNullOrWhiteSpace(endDate))
+    {
+        activeFilters++;
+    }
+
+    if (recallClass.HasValue)
+    {
+        activeFilters++;
+    }
+
+    if (!string.IsNullOrWhiteSpace(manufacturer))
     {
         activeFilters++;
     }
@@ -103,7 +124,7 @@
                                name="keyword"
                                value="@ViewBag.Keyword"
                                class="form-control"
-                               placeholder="Search title, device or description" />
+                               placeholder="Search title, device, recall number or manufacturer" />
 
                     </div>
 
@@ -199,6 +220,7 @@
                         <span class="med-advanced-filter-count">
 
                             @activeFilters
+
                             @(activeFilters == 1
                                 ? "active filter"
                                 : "active filters")
@@ -235,6 +257,74 @@
                                             StringComparison.OrdinalIgnoreCase))">
 
                                     @device
+
+                                </option>
+                            }
+
+                        </select>
+
+                    </div>
+
+                    <!-- FDA RECALL CLASS -->
+
+                    <div class="med-search-field">
+
+                        <label for="recallClass">
+                            Recall Class
+                        </label>
+
+                        <select id="recallClass"
+                                name="recallClass"
+                                class="form-select">
+
+                            <option value="">
+                                All classes
+                            </option>
+
+                            <option value="1"
+                                    selected="@(recallClass == 1)">
+                                Class I
+                            </option>
+
+                            <option value="2"
+                                    selected="@(recallClass == 2)">
+                                Class II
+                            </option>
+
+                            <option value="3"
+                                    selected="@(recallClass == 3)">
+                                Class III
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- MANUFACTURER FILTER -->
+
+                    <div class="med-search-field">
+
+                        <label for="manufacturer">
+                            Manufacturer
+                        </label>
+
+                        <select id="manufacturer"
+                                name="manufacturer"
+                                class="form-select">
+
+                            <option value="">
+                                All manufacturers
+                            </option>
+
+                            @foreach (var firm in manufacturers)
+                            {
+                                <option value="@firm"
+                                        selected="@(string.Equals(
+                                            manufacturer,
+                                            firm,
+                                            StringComparison.OrdinalIgnoreCase))">
+
+                                    @firm
 
                                 </option>
                             }
@@ -336,6 +426,7 @@
             </section>
 
             <!-- VALIDATION MESSAGE -->
+
             @if (!string.IsNullOrWhiteSpace(searchError))
             {
                 <div class="med-advanced-error"
@@ -413,8 +504,9 @@
 
             <span class="med-results-count">
 
-                @Model.Count
-                @(Model.Count == 1
+                @totalCount
+
+                @(totalCount == 1
                     ? "notice found"
                     : "notices found")
 
@@ -423,6 +515,7 @@
         </div>
 
         <!-- EMPTY RESULTS -->
+
         @if (Model.Count == 0)
         {
             <div class="med-search-empty">
@@ -451,7 +544,8 @@
 
                 <p>
                     Try a different keyword, medical device,
-                    notice type or date range.
+                    notice type, recall class, manufacturer
+                    or date range.
                 </p>
 
                 <a asp-controller="Notices"
@@ -466,6 +560,7 @@
         }
 
         <!-- NOTICE RESULTS -->
+
         @foreach (var n in Model)
         {
             <article class="med-notice-card">
@@ -513,6 +608,49 @@
 
                     </div>
 
+                    <!-- FDA DATASET INFORMATION -->
+
+                    <div class="med-notice-meta">
+
+                        @if (!string.IsNullOrWhiteSpace(n.RecallNumber))
+                        {
+                            <span>
+
+                                <strong>Recall Number:</strong>
+                                @n.RecallNumber
+
+                            </span>
+                        }
+
+                        @if (n.RecallClass.HasValue)
+                        {
+                            <span>
+
+                                <strong>Recall Class:</strong>
+
+                                @(n.RecallClass == 1
+                                    ? "Class I"
+                                    : n.RecallClass == 2
+                                        ? "Class II"
+                                        : "Class III")
+
+                            </span>
+                        }
+
+                        @if (!string.IsNullOrWhiteSpace(n.FirmName))
+                        {
+                            <span>
+
+                                <strong>Manufacturer:</strong>
+                                @n.FirmName
+
+                            </span>
+                        }
+
+                    </div>
+
+                    <!-- NOTICE TYPE -->
+
                     <div class="med-notice-type">
 
                         @if (n.Type == "Safety")
@@ -558,6 +696,62 @@
                 </div>
 
             </article>
+        }
+
+        <!-- PAGINATION -->
+
+        @if (totalPages > 1)
+        {
+            <nav class="med-search-actions"
+                 aria-label="Search result pages">
+
+                @if (page > 1)
+                {
+                    <a asp-controller="Notices"
+                       asp-action="Index"
+                       asp-route-page="@(page - 1)"
+                       asp-route-keyword="@ViewBag.Keyword"
+                       asp-route-type="@ViewBag.Type"
+                       asp-route-device="@selectedDevice"
+                       asp-route-startDate="@startDate"
+                       asp-route-endDate="@endDate"
+                       asp-route-sortOrder="@selectedSort"
+                       asp-route-recallClass="@recallClass"
+                       asp-route-manufacturer="@manufacturer"
+                       class="btn btn-outline-primary">
+
+                        &larr; Previous
+
+                    </a>
+                }
+
+                <span>
+
+                    Page @(page) of @(totalPages)
+
+                </span>
+
+                @if (page < totalPages)
+                {
+                    <a asp-controller="Notices"
+                       asp-action="Index"
+                       asp-route-page="@(page + 1)"
+                       asp-route-keyword="@ViewBag.Keyword"
+                       asp-route-type="@ViewBag.Type"
+                       asp-route-device="@selectedDevice"
+                       asp-route-startDate="@startDate"
+                       asp-route-endDate="@endDate"
+                       asp-route-sortOrder="@selectedSort"
+                       asp-route-recallClass="@recallClass"
+                       asp-route-manufacturer="@manufacturer"
+                       class="btn btn-outline-primary">
+
+                        Next &rarr;
+
+                    </a>
+                }
+
+            </nav>
         }
     }
 

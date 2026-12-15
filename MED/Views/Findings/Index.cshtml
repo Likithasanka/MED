@@ -3,16 +3,23 @@
 @{
     ViewData["Title"] = "My Findings";
 
-    var findings = Model
-        .OrderByDescending(f => f.UpdatedAt)
-        .ToList();
+    var findings = Model;
 
-    var totalFindings = findings.Count;
+    int totalFindings =
+        ViewBag.TotalFindings ?? Model.Count;
+
+    int resultCount = findings.Count;
+
+    string keyword = ViewBag.Keyword ?? "";
+
+    string sortOrder =
+        ViewBag.SortOrder ?? "newest";
 }
 
 <div class="med-findings-page">
 
     <!-- Page Heading -->
+
     <div class="med-findings-heading">
 
         <span class="med-search-label">
@@ -28,7 +35,19 @@
 
     </div>
 
+    <!-- Success Message -->
+    @if (TempData["FindingSuccess"] is string message)
+    {
+        <div class="alert alert-success"
+             role="status">
+
+            @message
+
+        </div>
+    }
+
     <!-- Findings Overview -->
+
     <div class="med-findings-overview">
 
         <div class="med-findings-overview-content">
@@ -90,7 +109,92 @@
 
     </div>
 
+    <!-- Search and Sorting -->
+
+    <div class="med-search-panel mb-4">
+
+        <form asp-controller="Findings"
+              asp-action="Index"
+              method="get">
+
+            <div class="med-advanced-grid">
+
+                <div class="med-search-field">
+
+                    <label for="keyword">
+                        Search Findings
+                    </label>
+
+                    <input id="keyword"
+                           name="keyword"
+                           value="@keyword"
+                           class="form-control"
+                           placeholder="Search finding title or summary" />
+
+                </div>
+
+                <div class="med-search-field">
+
+                    <label for="sortOrder">
+                        Sort Findings
+                    </label>
+
+                    <select id="sortOrder"
+                            name="sortOrder"
+                            class="form-select">
+
+                        <option value="newest"
+                                selected="@(sortOrder == "newest")">
+
+                            Newest first
+
+                        </option>
+
+                        <option value="oldest"
+                                selected="@(sortOrder == "oldest")">
+
+                            Oldest first
+
+                        </option>
+
+                        <option value="title"
+                                selected="@(sortOrder == "title")">
+
+                            Title A-Z
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="med-search-actions mt-3">
+
+                <a asp-controller="Findings"
+                   asp-action="Index"
+                   class="med-findings-outline">
+
+                    Reset
+
+                </a>
+
+                <button type="submit"
+                        class="med-findings-primary">
+
+                    Search Findings
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
     <!-- Section Heading -->
+
     <div class="med-findings-section-heading">
 
         <div>
@@ -106,15 +210,18 @@
 
         <span class="med-findings-count">
 
-            @totalFindings
-            @(totalFindings == 1 ? "finding" : "findings")
+            @resultCount
+
+            @(resultCount == 1
+                ? "finding"
+                : "findings")
 
         </span>
 
     </div>
 
     <!-- Empty State -->
-    @if (totalFindings == 0)
+    @if (resultCount == 0)
     {
         <div class="med-findings-empty">
 
@@ -134,26 +241,47 @@
 
             </div>
 
-            <h3>No saved findings yet</h3>
+            @if (totalFindings == 0)
+            {
+                <h3>No saved findings yet</h3>
 
-            <p>
-                Select relevant medical device notices
-                and save your risk review as a finding.
-            </p>
+                <p>
+                    Select relevant medical device notices
+                    and save your risk review as a finding.
+                </p>
 
-            <a asp-controller="Notices"
-               asp-action="Index"
-               class="med-findings-primary">
+                <a asp-controller="Notices"
+                   asp-action="Index"
+                   class="med-findings-primary">
 
-                Search Notices
+                    Search Notices
 
-            </a>
+                </a>
+            }
+            else
+            {
+                <h3>No matching findings</h3>
+
+                <p>
+                    Try a different keyword or reset
+                    the search filters.
+                </p>
+
+                <a asp-controller="Findings"
+                   asp-action="Index"
+                   class="med-findings-primary">
+
+                    Clear Search
+
+                </a>
+            }
 
         </div>
     }
     else
     {
         <!-- Findings List -->
+
         <div class="med-findings-list">
 
             @foreach (var f in findings)
@@ -189,13 +317,17 @@
                         @if (!string.IsNullOrWhiteSpace(f.Summary))
                         {
                             <p class="med-findings-summary">
+
                                 @f.Summary
+
                             </p>
                         }
                         else
                         {
                             <p class="med-findings-summary">
+
                                 No summary provided.
+
                             </p>
                         }
 
@@ -221,8 +353,8 @@
 
                                 <strong>Last updated:</strong>
 
-                                @f.UpdatedAt.ToLocalTime()
-                                .ToString("dd MMM yyyy, hh:mm tt")
+                                @(f.UpdatedAt.ToLocalTime()
+                                    .ToString("dd MMM yyyy, hh:mm tt"))
 
                             </span>
 
@@ -262,6 +394,7 @@
     }
 
     <!-- Information Panel -->
+
     <div class="med-findings-information">
 
         <div class="med-findings-information-icon">
