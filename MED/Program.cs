@@ -1,3 +1,4 @@
+
 using MED.Data;
 using MED.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -35,12 +36,10 @@ namespace MED
                 sqliteConnection.DataSource,
                 builder.Environment.ContentRootPath);
 
-            // Create a separate DbContext for each store operation.
             builder.Services.AddDbContextFactory<MedDbContext>(
                 options => options.UseSqlite(
                     sqliteConnection.ToString()));
 
-            // SQLite-backed data access service.
             builder.Services.AddSingleton<MedStore>();
 
             // Cookie authentication
@@ -76,6 +75,7 @@ namespace MED
 
                 await db.Database.MigrateAsync();
 
+                // Seed employee and customer accounts
                 var initialPassword =
                     app.Configuration[
                         "SeedUsers:InitialPassword"];
@@ -87,6 +87,43 @@ namespace MED
                         initialPassword);
                 }
 
+                // FDA dataset location
+                var datasetPath = Path.Combine(
+                    app.Environment.ContentRootPath,
+                    "Data",
+                    "Datasets",
+                    "FDAdataset.xlsx");
+
+                // Import original FDA dataset
+                if (!await db.Notices.AnyAsync())
+                {
+                    if (File.Exists(datasetPath))
+                    {
+                        var importedCount =
+                            await FdaDatasetImporter.ImportAsync(
+                                db,
+                                datasetPath);
+
+                        app.Logger.LogInformation(
+                            "FDA dataset import completed. " +
+                            "Imported records: {Count}.",
+                            importedCount);
+                    }
+                    else
+                    {
+                        app.Logger.LogWarning(
+                            "FDA dataset file not found: {Path}",
+                            datasetPath);
+                    }
+                }
+                else
+                {
+                    app.Logger.LogInformation(
+                        "FDA initial import skipped. " +
+                        "Notice records already exist.");
+                }
+
+                // Verify database records
                 var employeeCount = await db.Users
                     .CountAsync(u => u.Role == "Employee");
 

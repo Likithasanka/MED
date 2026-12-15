@@ -2,6 +2,115 @@
 
 @{
     ViewData["Title"] = "Notice Details";
+
+    string DisplayValue(string? value)
+    {
+        return string.IsNullOrWhiteSpace(value)
+            ? "Not available"
+            : value;
+    }
+
+    string DisplayDate(DateTime? value)
+    {
+        return value.HasValue
+            ? value.Value.ToString("yyyy-MM-dd")
+            : "Not available";
+    }
+
+    string recallClassText = Model.RecallClass switch
+    {
+        1 => "Class I",
+        2 => "Class II",
+        3 => "Class III",
+        _ => "Not available"
+    };
+
+    // Validate the external FDA reference URL.
+    string? fdaUrl = null;
+
+    if (Uri.TryCreate(
+        Model.WebAddress,
+        UriKind.Absolute,
+        out var referenceUri))
+    {
+        bool validScheme =
+            referenceUri.Scheme == Uri.UriSchemeHttps ||
+            referenceUri.Scheme == Uri.UriSchemeHttp;
+
+        bool validHost =
+            referenceUri.Host.Equals(
+                "fda.gov",
+                StringComparison.OrdinalIgnoreCase) ||
+            referenceUri.Host.EndsWith(
+                ".fda.gov",
+                StringComparison.OrdinalIgnoreCase);
+
+        if (validScheme &&
+            validHost &&
+            string.IsNullOrEmpty(referenceUri.UserInfo))
+        {
+            fdaUrl = referenceUri.AbsoluteUri;
+        }
+    }
+
+    var fdaFields = new[]
+    {
+        new
+        {
+            Label = "Recall Number",
+            Value = DisplayValue(Model.RecallNumber)
+        },
+        new
+        {
+            Label = "Recall Class",
+            Value = recallClassText
+        },
+        new
+        {
+            Label = "Trade Name",
+            Value = DisplayValue(Model.TradeName)
+        },
+        new
+        {
+            Label = "Manufacturer",
+            Value = DisplayValue(Model.FirmName)
+        },
+        new
+        {
+            Label = "Product Code",
+            Value = DisplayValue(Model.ProductCode)
+        },
+        new
+        {
+            Label = "Product Code Name",
+            Value = DisplayValue(Model.ProductCodeName)
+        },
+        new
+        {
+            Label = "Regulation Number",
+            Value = DisplayValue(Model.RegulationNumber)
+        },
+        new
+        {
+            Label = "FEI Number",
+            Value = DisplayValue(Model.FeiNumber)
+        },
+        new
+        {
+            Label = "Classification Date",
+            Value = DisplayDate(Model.ClassificationDate)
+        },
+        new
+        {
+            Label = "Posted Internet Date",
+            Value = DisplayDate(Model.PostedInternetDate)
+        },
+        new
+        {
+            Label = "Termination Date",
+            Value = DisplayDate(Model.TerminationDate)
+        }
+    };
 }
 
 <div class="med-details-page">
@@ -89,6 +198,15 @@
                     </span>
                 }
 
+                @if (Model.RecallClass.HasValue)
+                {
+                    <span class="med-notice-badge">
+
+                        @recallClassText
+
+                    </span>
+                }
+
             </div>
 
         </div>
@@ -145,7 +263,7 @@
 
             </div>
 
-            <!-- PUBLISHED DATE -->
+            <!-- NOTICE DATE -->
 
             <div class="med-details-item">
 
@@ -168,7 +286,7 @@
 
                 </svg>
 
-                <span>Published Date</span>
+                <span>Notice Date</span>
 
                 <strong>
                     @Model.Date.ToString("yyyy-MM-dd")
@@ -184,7 +302,141 @@
 
             <h3>Notice Description</h3>
 
-            <p>@Model.Description</p>
+            <p>@DisplayValue(Model.Description)</p>
+
+        </div>
+
+    </section>
+
+    <!-- FDA RECALL INFORMATION -->
+
+    <section class="med-details-panel">
+
+        <div class="med-review-heading">
+
+            <div class="med-review-icon">
+
+                <svg width="28"
+                     height="28"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M5 3h10l4 4v14H5z" />
+
+                    <path d="M14 3v5h5" />
+
+                    <path d="M8 12h8M8 16h8" />
+
+                </svg>
+
+            </div>
+
+            <div>
+
+                <h3>FDA Recall Information</h3>
+
+                <p>
+                    Additional medical device information
+                    from the imported FDA dataset.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- FDA DATA FIELDS -->
+
+        <div class="med-details-grid">
+
+            @foreach (var field in fdaFields)
+            {
+                <div class="med-details-item">
+
+                    <svg width="25"
+                         height="25"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <circle cx="12"
+                                cy="12"
+                                r="9" />
+
+                        <path d="M12 11v5M12 7h.01" />
+
+                    </svg>
+
+                    <span>@field.Label</span>
+
+                    <strong style="overflow-wrap: anywhere;">
+
+                        @field.Value
+
+                    </strong>
+
+                </div>
+            }
+
+        </div>
+
+        <!-- PRODUCT DESCRIPTION -->
+
+        <div class="med-details-description">
+
+            <h3>Product Description</h3>
+
+            <p style="white-space: pre-wrap; overflow-wrap: anywhere;">@DisplayValue(Model.ProductDescription)</p>
+
+        </div>
+
+        <!-- MANUFACTURER RECALL REASON -->
+
+        <div class="med-details-description">
+
+            <h3>Manufacturer Recall Reason</h3>
+
+            <p style="white-space: pre-wrap; overflow-wrap: anywhere;">@DisplayValue(Model.ManufacturerRecallReason)</p>
+
+        </div>
+
+        <!-- FDA REFERENCE -->
+
+        <div class="med-details-description">
+
+            <h3>Original FDA Reference</h3>
+
+            <p>
+                Refer to the original FDA source for
+                additional regulatory information.
+            </p>
+
+            @if (fdaUrl != null)
+            {
+                <a href="@fdaUrl"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-outline-primary">
+
+                    View Original FDA Reference &nearr;
+
+                </a>
+            }
+            else
+            {
+                <p>
+
+                    No valid FDA reference link is available
+                    for this notice.
+
+                </p>
+            }
 
         </div>
 
@@ -279,7 +531,7 @@
                          viewBox="0 0 24 24"
                          fill="none"
                          stroke="currentColor"
-                         stroke-width="1.8"
+                         stroke-width="2"
                          stroke-linecap="round">
 
                         <circle cx="12"
