@@ -4,3 +4,8 @@ obj/
 .vs/
 *.user
 /App_Data/med-data.json
+# Local application data
+App_Data/
+*.db-shm
+*.db-wal
+*.db-journal

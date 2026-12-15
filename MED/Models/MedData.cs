@@ -26,6 +26,36 @@ public class Notice
     public string Description { get; set; } = "";
 
     public DateTime Date { get; set; } = DateTime.Today;
+
+    // FDA dataset fields
+
+    public string? ProductCode { get; set; }
+
+    public string? ProductCodeName { get; set; }
+
+    public string? RegulationNumber { get; set; }
+
+    public string? WebAddress { get; set; }
+
+    public string? RecallNumber { get; set; }
+
+    public string? ProductDescription { get; set; }
+
+    public string? TradeName { get; set; }
+
+    public int? RecallClass { get; set; }
+
+    public DateTime? ClassificationDate { get; set; }
+
+    public DateTime? PostedInternetDate { get; set; }
+
+    public DateTime? TerminationDate { get; set; }
+
+    public string? FeiNumber { get; set; }
+
+    public string? FirmName { get; set; }
+
+    public string? ManufacturerRecallReason { get; set; }
 }
 
 public class Review
@@ -36,9 +66,18 @@ public class Review
 
     public string Title { get; set; } = "";
 
+    // Retained for existing JSON and UI compatibility.
     public List<int> NoticeIds { get; set; } = new();
 
     public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
+}
+
+// Relational join table between Reviews and Notices.
+public class ReviewNotice
+{
+    public int ReviewId { get; set; }
+
+    public int NoticeId { get; set; }
 }
 
 public class NoticeComment
@@ -93,6 +132,7 @@ public class CustomerComment
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }
 
+// Retained for existing JSON storage and migration.
 public class MedDatabase
 {
     public List<MedUser> Users { get; set; } = new();
